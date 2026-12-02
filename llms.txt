@@ -2,11 +2,8 @@
 
 > Espelho automático e versionado da documentação oficial da API UniFi (https://developer.ui.com), pronto para consumo por humanos e por IAs/LLMs. Cada versão de cada aplicação tem o OpenAPI completo (`openapi.json`) e uma referência em Markdown (`reference.md`). Atualizado por CI.
 
-Aplicações: carrier-fabric, innerspace, mobility, network, protect, site-manager.
+Aplicações: innerspace, mobility, network, protect, site-manager.
 Modos de acesso: **Local** (`https://<console>/proxy/<app>/integration/...`, header `X-API-KEY`) e **Remoto/Cloud Connector** (`https://api.ui.com/v1/connector/consoles/{id}/<app>/integration/...`, header `X-API-Key`).
-
-## carrier-fabric (mais recente: v1.0.0)
-- [carrier-fabric v1.0.0 (latest)](https://developer.ui.com/carrier-fabric/v1.0.0): 11 operações - OpenAPI `carrier-fabric/v1.0.0/openapi.json` · referência `carrier-fabric/v1.0.0/reference.md`
 
 ## innerspace (mais recente: v1.3.23)
 - [innerspace v1.3.23 (latest)](https://developer.ui.com/innerspace/v1.3.23): 5 operações - OpenAPI `innerspace/v1.3.23/openapi.json` · referência `innerspace/v1.3.23/reference.md`
@@ -14,16 +11,25 @@ Modos de acesso: **Local** (`https://<console>/proxy/<app>/integration/...`, hea
 ## mobility (mais recente: v1.0.0)
 - [mobility v1.0.0 (latest)](https://developer.ui.com/mobility/v1.0.0): 8 operações - OpenAPI `mobility/v1.0.0/openapi.json` · referência `mobility/v1.0.0/reference.md`
 
-## network (mais recente: v11.0.97)
-- [network v11.0.97 (latest)](https://developer.ui.com/network/v11.0.97): 73 operações - OpenAPI `network/v11.0.97/openapi.json` · referência `network/v11.0.97/reference.md`
+## network (mais recente: v11.0.104)
+- [network v11.0.104 (latest)](https://developer.ui.com/network/v11.0.104): 73 operações - OpenAPI `network/v11.0.104/openapi.json` · referência `network/v11.0.104/reference.md`
+- [network v11.0.103](https://developer.ui.com/network/v11.0.103): 73 operações - OpenAPI `network/v11.0.103/openapi.json` · referência `network/v11.0.103/reference.md`
+- [network v11.0.99](https://developer.ui.com/network/v11.0.99): 73 operações - OpenAPI `network/v11.0.99/openapi.json` · referência `network/v11.0.99/reference.md`
+- [network v11.0.97](https://developer.ui.com/network/v11.0.97): 73 operações - OpenAPI `network/v11.0.97/openapi.json` · referência `network/v11.0.97/reference.md`
 - [network v10.6.109](https://developer.ui.com/network/v10.6.109): 73 operações - OpenAPI `network/v10.6.109/openapi.json` · referência `network/v10.6.109/reference.md`
 - [network v10.6.106](https://developer.ui.com/network/v10.6.106): 73 operações - OpenAPI `network/v10.6.106/openapi.json` · referência `network/v10.6.106/reference.md`
 - [network v10.6.102](https://developer.ui.com/network/v10.6.102): 73 operações - OpenAPI `network/v10.6.102/openapi.json` · referência `network/v10.6.102/reference.md`
+- [network v10.6.101](https://developer.ui.com/network/v10.6.101): 73 operações - OpenAPI `network/v10.6.101/openapi.json` · referência `network/v10.6.101/reference.md`
 - [network v10.5.67](https://developer.ui.com/network/v10.5.67): 73 operações - OpenAPI `network/v10.5.67/openapi.json` · referência `network/v10.5.67/reference.md`
 - [network v10.4.57](https://developer.ui.com/network/v10.4.57): 73 operações - OpenAPI `network/v10.4.57/openapi.json` · referência `network/v10.4.57/reference.md`
 - [network v10.3.58](https://developer.ui.com/network/v10.3.58): 73 operações - OpenAPI `network/v10.3.58/openapi.json` · referência `network/v10.3.58/reference.md`
+- [network v10.3.55](https://developer.ui.com/network/v10.3.55): 73 operações - OpenAPI `network/v10.3.55/openapi.json` · referência `network/v10.3.55/reference.md`
+- [network v10.2.105](https://developer.ui.com/network/v10.2.105): 73 operações - OpenAPI `network/v10.2.105/openapi.json` · referência `network/v10.2.105/reference.md`
+- [network v10.1.89](https://developer.ui.com/network/v10.1.89): 67 operações - OpenAPI `network/v10.1.89/openapi.json` · referência `network/v10.1.89/reference.md`
+- [network v10.1.85](https://developer.ui.com/network/v10.1.85): 67 operações - OpenAPI `network/v10.1.85/openapi.json` · referência `network/v10.1.85/reference.md`
 - [network v10.1.84](https://developer.ui.com/network/v10.1.84): 67 operações - OpenAPI `network/v10.1.84/openapi.json` · referência `network/v10.1.84/reference.md`
 - [network v10.0.162](https://developer.ui.com/network/v10.0.162): 50 operações - OpenAPI `network/v10.0.162/openapi.json` · referência `network/v10.0.162/reference.md`
+- [network v10.0.160](https://developer.ui.com/network/v10.0.160): 50 operações - OpenAPI `network/v10.0.160/openapi.json` · referência `network/v10.0.160/reference.md`
 - [network v9.5.21](https://developer.ui.com/network/v9.5.21): 15 operações - OpenAPI `network/v9.5.21/openapi.json` · referência `network/v9.5.21/reference.md`
 - [network v9.4.19](https://developer.ui.com/network/v9.4.19): 15 operações - OpenAPI `network/v9.4.19/openapi.json` · referência `network/v9.4.19/reference.md`
 - [network v9.4.17](https://developer.ui.com/network/v9.4.17): 15 operações - OpenAPI `network/v9.4.17/openapi.json` · referência `network/v9.4.17/reference.md`
@@ -32,6 +38,8 @@ Modos de acesso: **Local** (`https://<console>/proxy/<app>/integration/...`, hea
 - [network v9.2.87](https://developer.ui.com/network/v9.2.87): 15 operações - OpenAPI `network/v9.2.87/openapi.json` · referência `network/v9.2.87/reference.md`
 - [network v9.2.86](https://developer.ui.com/network/v9.2.86): 15 operações - OpenAPI `network/v9.2.86/openapi.json` · referência `network/v9.2.86/reference.md`
 - [network v9.1.120](https://developer.ui.com/network/v9.1.120): 15 operações - OpenAPI `network/v9.1.120/openapi.json` · referência `network/v9.1.120/reference.md`
+- [network v9.1.119](https://developer.ui.com/network/v9.1.119): 15 operações - OpenAPI `network/v9.1.119/openapi.json` · referência `network/v9.1.119/reference.md`
+- [network v9.0.120](https://developer.ui.com/network/v9.0.120): 7 operações - OpenAPI `network/v9.0.120/openapi.json` · referência `network/v9.0.120/reference.md`
 
 ## protect (mais recente: v7.4.112)
 - [protect v7.4.112 (latest)](https://developer.ui.com/protect/v7.4.112): 83 operações - OpenAPI `protect/v7.4.112/openapi.json` · referência `protect/v7.4.112/reference.md`

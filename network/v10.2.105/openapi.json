@@ -26897,7 +26897,7 @@
     },
     "/v1/sites/{siteId}/acl-rules": {
       "get": {
-        "description": "$3c",
+        "description": "$3a",
         "operationId": "getAclRulePage",
         "parameters": [
           {
@@ -29309,7 +29309,7 @@
     },
     "/v1/sites/{siteId}/dns/policies": {
       "get": {
-        "description": "$3d",
+        "description": "$3b",
         "operationId": "getDnsPolicyPage",
         "parameters": [
           {
@@ -36571,7 +36571,7 @@
     },
     "/v1/sites/{siteId}/wifi/broadcasts": {
       "get": {
-        "description": "$3e",
+        "description": "$3c",
         "operationId": "getWifiBroadcastPage",
         "parameters": [
           {

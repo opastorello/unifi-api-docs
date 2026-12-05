@@ -1,7 +1,7 @@
 # UniFi Site Manager API - v1.3.23 - Referência
 
 > Espelho automático de [`developer.ui.com/innerspace/v1.3.23`](https://developer.ui.com/innerspace/v1.3.23).
-> OpenAPI `3.0.3` · 5 operações em 1 paths · atualizado na origem em `2026-12-03T01:30:19.005Z`.
+> OpenAPI `3.0.3` · 5 operações em 1 paths · atualizado na origem em `2026-12-03T04:37:19.744Z`.
 > Autenticação: header `X-API-Key`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)

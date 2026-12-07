@@ -1,7 +1,7 @@
 # UniFi Mobility API - v1.0.0 - Referência
 
 > Espelho automático de [`developer.ui.com/mobility/v1.0.0`](https://developer.ui.com/mobility/v1.0.0).
-> OpenAPI `3.0.3` · 8 operações em 7 paths · atualizado na origem em `2026-12-03T01:30:19.005Z`.
+> OpenAPI `3.0.3` · 8 operações em 7 paths · atualizado na origem em `2026-12-05T07:57:52.262Z`.
 > Autenticação: header `X-API-Key`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)

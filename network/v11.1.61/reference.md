@@ -1123,7 +1123,7 @@ Supports configuration of security, band steering, multicast filtering, and capt
 
 `GET /v1/sites/{siteId}/wifi/broadcasts`  ·  operationId: `getWifiBroadcastPage`
 
-$3f
+$3d
 
 **Parâmetros**
 
@@ -1613,7 +1613,7 @@ curl -X GET "https://api.ui.com/v1/connector/consoles/$CONSOLE_ID/network/integr
 
 `DELETE /v1/sites/{siteId}/hotspot/guests`  ·  operationId: `unauthorizeGuests`
 
-$3e
+$3c
 
 **Parâmetros**
 
@@ -2832,7 +2832,7 @@ that enforce traffic filtering across devices and networks.
 
 `GET /v1/sites/{siteId}/acl-rules`  ·  operationId: `getAclRulePage`
 
-$3c
+$3a
 
 **Parâmetros**
 
@@ -3642,7 +3642,7 @@ Endpoints for managing DNS Policies within a site.
 
 `GET /v1/sites/{siteId}/dns/policies`  ·  operationId: `getDnsPolicyPage`
 
-$3d
+$3b
 
 **Parâmetros**
 

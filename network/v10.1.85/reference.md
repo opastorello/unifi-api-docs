@@ -1,7 +1,7 @@
 # UniFi Network API - v10.1.85 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v10.1.85`](https://developer.ui.com/network/v10.1.85).
-> OpenAPI `3.1.0` · 67 operações em 38 paths · atualizado na origem em `2026-12-10T02:16:25.769Z`.
+> OpenAPI `3.1.0` · 67 operações em 38 paths · atualizado na origem em `2026-12-10T20:13:26.682Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
 
@@ -1069,7 +1069,7 @@ Supports configuration of security, band steering, multicast filtering, and capt
 
 `GET /v1/sites/{siteId}/wifi/broadcasts`  ·  operationId: `getWifiBroadcastPage`
 
-$3c
+$3e
 
 **Parâmetros**
 
@@ -2487,7 +2487,7 @@ that enforce traffic filtering across devices and networks.
 
 `GET /v1/sites/{siteId}/acl-rules`  ·  operationId: `getAclRulePage`
 
-$3a
+$3c
 
 **Parâmetros**
 
@@ -2825,7 +2825,7 @@ Endpoints for managing DNS Policies within a site.
 
 `GET /v1/sites/{siteId}/dns/policies`  ·  operationId: `getDnsPolicyPage`
 
-$3b
+$3d
 
 **Parâmetros**
 

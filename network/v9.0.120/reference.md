@@ -1,7 +1,7 @@
 # UniFi Network API - v9.0.120 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v9.0.120`](https://developer.ui.com/network/v9.0.120).
-> OpenAPI `3.1.0` · 7 operações em 7 paths · atualizado na origem em `2026-12-11T20:28:44.721Z`.
+> OpenAPI `3.1.0` · 7 operações em 7 paths · atualizado na origem em `2026-12-13T17:40:27.512Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
 

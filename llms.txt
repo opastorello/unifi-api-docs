@@ -78,4 +78,4 @@ Modos de acesso: **Local** (`https://<console>/proxy/<app>/integration/...`, hea
 - [protect v5.3.48](https://developer.ui.com/protect/v5.3.48): 35 operações - OpenAPI `protect/v5.3.48/openapi.json` · referência `protect/v5.3.48/reference.md`
 
 ## site-manager (mais recente: v1.0.0)
-- [site-manager v1.0.0 (latest)](https://developer.ui.com/site-manager/v1.0.0): 9 operações - OpenAPI `site-manager/v1.0.0/openapi.json` · referência `site-manager/v1.0.0/reference.md`
+- [site-manager v1.0.0 (latest)](https://developer.ui.com/site-manager/v1.0.0): 13 operações - OpenAPI `site-manager/v1.0.0/openapi.json` · referência `site-manager/v1.0.0/reference.md`

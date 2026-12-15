@@ -1,10 +1,28 @@
 # UniFi Site Manager API - v1.3.23 - Referência
 
 > Espelho automático de [`developer.ui.com/innerspace/v1.3.23`](https://developer.ui.com/innerspace/v1.3.23).
-> OpenAPI `3.0.3` · 5 operações em 1 paths · atualizado na origem em `2026-12-13T17:40:27.512Z`.
+> OpenAPI `3.0.3` · 5 operações em 1 paths · atualizado na origem em `2026-12-15T06:00:17.104Z`.
 > Autenticação: header `X-API-Key`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
+
+## Hosts & Sites
+
+The read-only inventory: the consoles (hosts) in the organization, the sites configured on them, and the devices adopted at those sites.
+
+This is the starting point for most integrations - other endpoints address targets by the host and site IDs returned here. Devices can be filtered to a single host or listed across the organization.
+
+## ISP Metrics
+
+WAN performance and uptime measurements for the organization's internet connections, aggregated into 5-minute or 1-hour buckets.
+
+Two shapes for the same data: a GET for a single metric type over a time range, and a POST query for pulling several sites or longer windows in one call. The POST is a read - it uses a request body only because the selection can be large. Results are paginated.
+
+## SD-WAN Configs
+
+Site-to-site connectivity between the organization's networks: SD-WAN hub & spoke topologies and S2S-VPN meshes.
+
+A configuration names the participating hosts, sites and networks, and is deployed as one unit. The `type` field selects the fabric (`sdwan-hbsp` or `s2s-vpn`) and is fixed once created. Deployment is asynchronous, so read the status endpoint for per-hub and per-spoke progress rather than inferring success from the write response.
 
 ## Índice de endpoints
 
@@ -20,6 +38,12 @@
 ---
 
 ## cloud-connector
+
+Forward a request through the cloud to a UniFi application running on a specific console, using that application's own API.
+
+One passthrough route per HTTP method: the path after the console ID is sent on to the console unchanged, and the application's response is returned as-is. Use it to reach Network, Protect and the other per-console APIs without a direct connection to the site.
+
+Access is granted per console and per application, and the same grant covers reads and writes - there is no read-only mode for this surface. Each console is rate-limited independently, requests must finish within 25 seconds, and response bodies are capped.
 
 
 ### Connector - GET

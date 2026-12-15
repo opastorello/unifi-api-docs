@@ -502,6 +502,9 @@
           }
         },
         "summary": "List Devices",
+        "tags": [
+          "Hosts & Sites"
+        ],
         "x-position": 4
       }
     },
@@ -943,6 +946,9 @@
           }
         },
         "summary": "List Hosts",
+        "tags": [
+          "Hosts & Sites"
+        ],
         "x-position": 1
       }
     },
@@ -1439,6 +1445,9 @@
           }
         },
         "summary": "Get Host by ID",
+        "tags": [
+          "Hosts & Sites"
+        ],
         "x-position": 2
       }
     },
@@ -1867,6 +1876,9 @@
           }
         },
         "summary": "Get ISP Metrics",
+        "tags": [
+          "ISP Metrics"
+        ],
         "x-position": 5
       }
     },
@@ -2386,6 +2398,9 @@
           }
         },
         "summary": "Query ISP Metrics",
+        "tags": [
+          "ISP Metrics"
+        ],
         "x-position": 6
       }
     },
@@ -2430,9 +2445,7 @@
                           "type": {
                             "description": "Type of SD-WAN config - Currently only supports sdwan-hbsp",
                             "enum": [
-                              [
-                                "sdwan-hbsp"
-                              ]
+                              "sdwan-hbsp"
                             ],
                             "type": "string"
                           }
@@ -2648,10 +2661,2103 @@
           }
         },
         "summary": "List SD-WAN Configs",
+        "tags": [
+          "SD-WAN Configs"
+        ],
         "x-position": 7
+      },
+      "post": {
+        "description": "$3a",
+        "operationId": "createSDWanConfig",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "type": "sdwan-hbsp",
+                "name": "First SDWAN",
+                "variant": "single",
+                "settings": {
+                  "hubsInterconnect": null,
+                  "spokeToHubTunnelsMode": "maxResiliency",
+                  "spokesAutoScaleAndNatEnabled": true,
+                  "spokesAutoScaleAndNatRange": "172.16.0.0/12",
+                  "spokesIsolate": false,
+                  "spokeStandardSettingsEnabled": false,
+                  "spokeStandardSettingsValues": null,
+                  "spokeToHubRouting": null
+                },
+                "hubs": [
+                  {
+                    "hostId": "28704E7450B6000000000848BE540000000008B962360000000066CFB395:391229672",
+                    "siteId": "68d6479e89f8352c8ccab215",
+                    "networkIds": [
+                      "6a82f80b260b1efe97383557"
+                    ],
+                    "primaryWan": "WAN"
+                  }
+                ],
+                "spokes": [
+                  {
+                    "hostId": "9C05D6CBFB510000000008154CAB000000000883145C000000006653DA51:1294709346",
+                    "siteId": "696f494e8c7f991cf525b4ea",
+                    "routes": [
+                      "10.32.1.0/24"
+                    ],
+                    "primaryWan": "WAN"
+                  }
+                ]
+              },
+              "schema": {
+                "properties": {
+                  "type": {
+                    "description": "Fabric type discriminator. Immutable after creation.",
+                    "enum": [
+                      "sdwan-hbsp",
+                      "s2s-vpn"
+                    ],
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the config",
+                    "type": "string"
+                  },
+                  "variant": {
+                    "description": "Variant of SD-WAN configuration",
+                    "enum": [
+                      "distributed",
+                      "failover",
+                      "single"
+                    ],
+                    "type": "string"
+                  },
+                  "settings": {
+                    "description": "Advanced settings",
+                    "nullable": true,
+                    "properties": {
+                      "hubsInterconnect": {
+                        "nullable": true,
+                        "type": "boolean"
+                      },
+                      "spokeToHubTunnelsMode": {
+                        "enum": [
+                          "maxResiliency",
+                          "redundant",
+                          "scalable"
+                        ],
+                        "type": "string"
+                      },
+                      "spokesAutoScaleAndNatEnabled": {
+                        "description": "Auto-assigns subnet and routes; otherwise, users enter them manually.",
+                        "type": "boolean"
+                      },
+                      "spokesAutoScaleAndNatRange": {
+                        "description": "Subnet in CIDR format, Example: 172.16.0.0/12",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "spokesIsolate": {
+                        "description": "Setting for NET: Spokes can reach hubs but not other spokes.",
+                        "type": "boolean"
+                      },
+                      "spokeStandardSettingsEnabled": {
+                        "description": "Enable spoke standard settings",
+                        "type": "boolean"
+                      },
+                      "spokeStandardSettingsValues": {
+                        "description": "Spoke standard settings",
+                        "nullable": true,
+                        "properties": {
+                          "primaryWan": {
+                            "description": "Example: 'WAN'",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "wanFailover": {
+                            "description": "Use fail over WAN.",
+                            "nullable": true,
+                            "type": "boolean"
+                          }
+                        },
+                        "type": "object",
+                        "x-properties-order": [
+                          "primaryWan",
+                          "wanFailover"
+                        ]
+                      },
+                      "spokeToHubRouting": {
+                        "enum": [
+                          "custom",
+                          "geo"
+                        ],
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object",
+                    "x-properties-order": [
+                      "hubsInterconnect",
+                      "spokeToHubTunnelsMode",
+                      "spokesAutoScaleAndNatEnabled",
+                      "spokesAutoScaleAndNatRange",
+                      "spokesIsolate",
+                      "spokeStandardSettingsEnabled",
+                      "spokeStandardSettingsValues",
+                      "spokeToHubRouting"
+                    ]
+                  },
+                  "hubs": {
+                    "description": "Hub entries (sdwan-hbsp only)",
+                    "items": {
+                      "description": "Hub entries (sdwan-hbsp only)",
+                      "properties": {
+                        "hostId": {
+                          "description": "Host identifier",
+                          "type": "string"
+                        },
+                        "siteId": {
+                          "description": "Site identifier",
+                          "type": "string"
+                        },
+                        "networkIds": {
+                          "description": "Ids of networks belonging to this hub/spoke",
+                          "items": {
+                            "description": "Ids of networks belonging to this hub/spoke",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "routes": {
+                          "description": "Subnets in CIDR format: 10.0.0.0/24",
+                          "items": {
+                            "description": "Subnets in CIDR format: 10.0.0.0/24",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "primaryWan": {
+                          "description": "Example: 'WAN'",
+                          "type": "string"
+                        },
+                        "wanFailover": {
+                          "description": "Use fail over WAN.",
+                          "type": "boolean"
+                        },
+                        "hubsPriority": {
+                          "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                          "items": {
+                            "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "hostId",
+                        "siteId",
+                        "networkIds",
+                        "routes",
+                        "primaryWan",
+                        "wanFailover",
+                        "hubsPriority"
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "spokes": {
+                    "description": "Spoke entries (sdwan-hbsp only)",
+                    "items": {
+                      "description": "Spoke entries (sdwan-hbsp only)",
+                      "properties": {
+                        "hostId": {
+                          "description": "Host identifier",
+                          "type": "string"
+                        },
+                        "siteId": {
+                          "description": "Site identifier",
+                          "type": "string"
+                        },
+                        "networkIds": {
+                          "description": "Ids of networks belonging to this hub/spoke",
+                          "items": {
+                            "description": "Ids of networks belonging to this hub/spoke",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "routes": {
+                          "description": "Subnets in CIDR format: 10.0.0.0/24",
+                          "items": {
+                            "description": "Subnets in CIDR format: 10.0.0.0/24",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "primaryWan": {
+                          "description": "Example: 'WAN'",
+                          "type": "string"
+                        },
+                        "wanFailover": {
+                          "description": "Use fail over WAN.",
+                          "type": "boolean"
+                        },
+                        "hubsPriority": {
+                          "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                          "items": {
+                            "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "hostId",
+                        "siteId",
+                        "networkIds",
+                        "routes",
+                        "primaryWan",
+                        "wanFailover",
+                        "hubsPriority"
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "hosts": {
+                    "description": "Host entries (s2s-vpn only)",
+                    "items": {
+                      "description": "Host entries (s2s-vpn only)",
+                      "properties": {
+                        "hostId": {
+                          "description": "Host identifier (upstream deviceId)",
+                          "type": "string"
+                        },
+                        "hostName": {
+                          "type": "string"
+                        },
+                        "sites": {
+                          "items": {
+                            "properties": {
+                              "siteId": {
+                                "type": "string"
+                              },
+                              "siteName": {
+                                "type": "string"
+                              },
+                              "customMtu": {
+                                "description": "Optional custom MTU; omitted when unset",
+                                "nullable": true,
+                                "type": "integer"
+                              },
+                              "ipv4MssClamp": {
+                                "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                "nullable": true,
+                                "properties": {
+                                  "settingPreference": {
+                                    "enum": [
+                                      "CUSTOM",
+                                      "DISABLED"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "description": "MSS value; present when settingPreference is CUSTOM",
+                                    "nullable": true,
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "settingPreference",
+                                  "value"
+                                ]
+                              },
+                              "networks": {
+                                "items": {
+                                  "properties": {
+                                    "networkId": {
+                                      "type": "string"
+                                    },
+                                    "networkName": {
+                                      "type": "string"
+                                    },
+                                    "subnet": {
+                                      "type": "string"
+                                    },
+                                    "paused": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object",
+                                  "x-properties-order": [
+                                    "networkId",
+                                    "networkName",
+                                    "subnet",
+                                    "paused"
+                                  ]
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object",
+                            "x-properties-order": [
+                              "siteId",
+                              "siteName",
+                              "customMtu",
+                              "ipv4MssClamp",
+                              "networks"
+                            ]
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "hostId",
+                        "hostName",
+                        "sites"
+                      ]
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "type",
+                  "name",
+                  "variant",
+                  "settings",
+                  "hubs",
+                  "spokes",
+                  "hosts"
+                ],
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "oneOf": [
+                  {
+                    "title": "sdwan-hbsp",
+                    "properties": {
+                      "type": {
+                        "description": "Fabric type. Immutable after creation.",
+                        "enum": [
+                          "sdwan-hbsp"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "description": "Name of the config.",
+                        "type": "string"
+                      },
+                      "variant": {
+                        "description": "Hub topology.",
+                        "enum": [
+                          "single",
+                          "failover",
+                          "distributed"
+                        ],
+                        "type": "string"
+                      },
+                      "settings": {
+                        "description": "Advanced settings",
+                        "properties": {
+                          "hubsInterconnect": {
+                            "nullable": true,
+                            "type": "boolean"
+                          },
+                          "spokeToHubTunnelsMode": {
+                            "enum": [
+                              "maxResiliency",
+                              "redundant",
+                              "scalable"
+                            ],
+                            "type": "string",
+                            "description": "Tunnel mode between spokes and hubs."
+                          },
+                          "spokesAutoScaleAndNatEnabled": {
+                            "description": "Auto-assigns subnet and routes; otherwise, users enter them manually.",
+                            "type": "boolean"
+                          },
+                          "spokesAutoScaleAndNatRange": {
+                            "description": "Subnet in CIDR format, e.g. 172.16.0.0/12. Required when spokesAutoScaleAndNatEnabled is true.",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "spokesIsolate": {
+                            "description": "Setting for NET: Spokes can reach hubs but not other spokes.",
+                            "type": "boolean"
+                          },
+                          "spokeStandardSettingsEnabled": {
+                            "description": "Enable spoke standard settings",
+                            "type": "boolean"
+                          },
+                          "spokeStandardSettingsValues": {
+                            "description": "Spoke standard settings",
+                            "nullable": true,
+                            "properties": {
+                              "primaryWan": {
+                                "description": "Example: 'WAN'",
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "wanFailover": {
+                                "description": "Use fail over WAN.",
+                                "nullable": true,
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object",
+                            "x-properties-order": [
+                              "primaryWan",
+                              "wanFailover"
+                            ]
+                          },
+                          "spokeToHubRouting": {
+                            "enum": [
+                              "custom",
+                              "geo"
+                            ],
+                            "nullable": true,
+                            "type": "string",
+                            "description": "How spokes choose a hub. Required for the distributed variant."
+                          }
+                        },
+                        "type": "object",
+                        "x-properties-order": [
+                          "hubsInterconnect",
+                          "spokeToHubTunnelsMode",
+                          "spokesAutoScaleAndNatEnabled",
+                          "spokesAutoScaleAndNatRange",
+                          "spokesIsolate",
+                          "spokeStandardSettingsEnabled",
+                          "spokeStandardSettingsValues",
+                          "spokeToHubRouting"
+                        ],
+                        "required": [
+                          "spokeToHubTunnelsMode"
+                        ]
+                      },
+                      "hubs": {
+                        "description": "Use 1 hub for single, 2–3 for failover, or 2–20 for distributed.",
+                        "items": {
+                          "properties": {
+                            "hostId": {
+                              "description": "Host identifier of the console that owns the site.",
+                              "type": "string"
+                            },
+                            "siteId": {
+                              "description": "Site identifier.",
+                              "type": "string"
+                            },
+                            "networkIds": {
+                              "description": "Ids of networks on this site to include in the fabric. Each hub needs at least one network or route.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "routes": {
+                              "description": "Subnets in CIDR format, e.g. 10.0.0.0/24.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "primaryWan": {
+                              "description": "Primary WAN interface, e.g. WAN.",
+                              "type": "string"
+                            },
+                            "wanFailover": {
+                              "description": "Use the failover WAN. Defaults to false.",
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "hostId",
+                            "siteId",
+                            "primaryWan"
+                          ],
+                          "type": "object",
+                          "x-properties-order": [
+                            "hostId",
+                            "siteId",
+                            "networkIds",
+                            "routes",
+                            "primaryWan",
+                            "wanFailover"
+                          ]
+                        },
+                        "type": "array"
+                      },
+                      "spokes": {
+                        "description": "At least one spoke.",
+                        "items": {
+                          "properties": {
+                            "hostId": {
+                              "description": "Host identifier of the console that owns the site.",
+                              "type": "string"
+                            },
+                            "siteId": {
+                              "description": "Site identifier.",
+                              "type": "string"
+                            },
+                            "networkIds": {
+                              "description": "Ids of networks on this site to include in the fabric. Each spoke needs networks in standard mode, or routes when auto-scale NAT is enabled.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "routes": {
+                              "description": "Subnets in CIDR format, e.g. 10.0.0.0/24.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "primaryWan": {
+                              "description": "Primary WAN interface, e.g. WAN.",
+                              "type": "string"
+                            },
+                            "wanFailover": {
+                              "description": "Use the failover WAN. Defaults to false.",
+                              "type": "boolean"
+                            },
+                            "hubsPriority": {
+                              "description": "Hub order for this spoke. Only for the distributed variant with spokeToHubRouting set to custom.",
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "hostId",
+                            "siteId",
+                            "primaryWan"
+                          ],
+                          "type": "object",
+                          "x-properties-order": [
+                            "hostId",
+                            "siteId",
+                            "networkIds",
+                            "routes",
+                            "primaryWan",
+                            "wanFailover",
+                            "hubsPriority"
+                          ]
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "name",
+                      "variant",
+                      "settings",
+                      "hubs",
+                      "spokes"
+                    ],
+                    "type": "object",
+                    "x-properties-order": [
+                      "type",
+                      "name",
+                      "variant",
+                      "settings",
+                      "hubs",
+                      "spokes"
+                    ]
+                  },
+                  {
+                    "title": "s2s-vpn",
+                    "properties": {
+                      "type": {
+                        "description": "Fabric type. Immutable after creation.",
+                        "enum": [
+                          "s2s-vpn"
+                        ],
+                        "type": "string"
+                      },
+                      "name": {
+                        "description": "Name of the config.",
+                        "type": "string"
+                      },
+                      "hosts": {
+                        "description": "At least one host. The config needs at least two networks in total.",
+                        "items": {
+                          "properties": {
+                            "hostId": {
+                              "description": "Host identifier of the console.",
+                              "type": "string"
+                            },
+                            "hostName": {
+                              "description": "Host name.",
+                              "type": "string"
+                            },
+                            "sites": {
+                              "description": "At least one site per host.",
+                              "items": {
+                                "properties": {
+                                  "siteId": {
+                                    "description": "Site identifier.",
+                                    "type": "string"
+                                  },
+                                  "siteName": {
+                                    "description": "Site name.",
+                                    "type": "string"
+                                  },
+                                  "customMtu": {
+                                    "description": "Optional custom MTU; omitted when unset",
+                                    "nullable": true,
+                                    "type": "integer"
+                                  },
+                                  "ipv4MssClamp": {
+                                    "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                    "nullable": true,
+                                    "properties": {
+                                      "settingPreference": {
+                                        "enum": [
+                                          "CUSTOM",
+                                          "DISABLED"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "description": "MSS value; present when settingPreference is CUSTOM",
+                                        "nullable": true,
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "type": "object",
+                                    "x-properties-order": [
+                                      "settingPreference",
+                                      "value"
+                                    ]
+                                  },
+                                  "networks": {
+                                    "description": "At least one network per site.",
+                                    "items": {
+                                      "properties": {
+                                        "networkId": {
+                                          "description": "Network identifier.",
+                                          "type": "string"
+                                        },
+                                        "networkName": {
+                                          "description": "Network name.",
+                                          "type": "string"
+                                        },
+                                        "subnet": {
+                                          "description": "Network subnet in CIDR format.",
+                                          "type": "string"
+                                        },
+                                        "paused": {
+                                          "description": "Pause this network in the mesh.",
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "networkId"
+                                      ],
+                                      "type": "object",
+                                      "x-properties-order": [
+                                        "networkId",
+                                        "networkName",
+                                        "subnet",
+                                        "paused"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "required": [
+                                  "siteId",
+                                  "networks"
+                                ],
+                                "type": "object",
+                                "x-properties-order": [
+                                  "siteId",
+                                  "siteName",
+                                  "customMtu",
+                                  "ipv4MssClamp",
+                                  "networks"
+                                ]
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "required": [
+                            "hostId",
+                            "sites"
+                          ],
+                          "type": "object",
+                          "x-properties-order": [
+                            "hostId",
+                            "hostName",
+                            "sites"
+                          ]
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "name",
+                      "hosts"
+                    ],
+                    "type": "object",
+                    "x-properties-order": [
+                      "type",
+                      "name",
+                      "hosts"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "created - s2s-vpn": {
+                    "value": {
+                      "data": {
+                        "id": "d5a1f52b-9e3b-4b7d-9d1a-2f9b4c6e7a8d",
+                        "name": "Mesh test",
+                        "type": "s2s-vpn",
+                        "devices": [
+                          {
+                            "hostId": "28704E7450B6000000000848BE540000000008B962360000000066CFB395:391229672",
+                            "deviceName": "UDM SE",
+                            "sites": [
+                              {
+                                "siteId": "68d6479e89f8352c8ccab215",
+                                "siteName": "HQ",
+                                "networks": [
+                                  {
+                                    "networkId": "6a82f806260b1efe97383551",
+                                    "networkName": "Default",
+                                    "subnet": "10.1.0.0/24",
+                                    "paused": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "hosts": [
+                          {
+                            "hostId": "28704E7450B6000000000848BE540000000008B962360000000066CFB395:391229672",
+                            "hostName": "UDM SE",
+                            "sites": [
+                              {
+                                "siteId": "68d6479e89f8352c8ccab215",
+                                "siteName": "HQ",
+                                "networks": [
+                                  {
+                                    "networkId": "6a82f806260b1efe97383551",
+                                    "networkName": "Default",
+                                    "subnet": "10.1.0.0/24",
+                                    "paused": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "httpStatusCode": 201,
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  },
+                  "created - sdwan-hbsp": {
+                    "value": {
+                      "data": {
+                        "id": "b344034f-2636-478c-8c7a-e3350f8ed37a",
+                        "name": "RS test",
+                        "type": "sdwan-hbsp",
+                        "variant": "single",
+                        "settings": {
+                          "hubsInterconnect": null,
+                          "spokeToHubTunnelsMode": "scalable",
+                          "spokesAutoScaleAndNatEnabled": true,
+                          "spokesAutoScaleAndNatRange": "172.16.0.0/12",
+                          "spokesIsolate": true,
+                          "spokeStandardSettingsEnabled": false,
+                          "spokeStandardSettingsValues": null,
+                          "spokeToHubRouting": "geo"
+                        },
+                        "hubs": [
+                          {
+                            "id": "9C05D6B1DA7100000000080A820B000000000877B4A4000000006634E113:779231894_670d14b2b4e979611b761866",
+                            "hostId": "9C05D6B1DA7100000000080A820B000000000877B4A4000000006634E113:779231894",
+                            "siteId": "670d14b2b4e979611b761866",
+                            "networkIds": [
+                              "670d14deb4e979611b761880"
+                            ],
+                            "routes": [],
+                            "primaryWan": "WAN",
+                            "wanFailover": false
+                          }
+                        ],
+                        "spokes": [
+                          {
+                            "id": "28704E43D00C0000000008339D3C0000000008A2F4D300000000669FE9E7:1731456649_670d153bf6db0d4204f8d150",
+                            "hostId": "28704E43D00C0000000008339D3C0000000008A2F4D300000000669FE9E7:1731456649",
+                            "siteId": "670d153bf6db0d4204f8d150",
+                            "networkIds": [],
+                            "routes": [
+                              "172.16.1.0/24"
+                            ],
+                            "primaryWan": "WAN",
+                            "wanFailover": false,
+                            "hubsPriority": null
+                          },
+                          {
+                            "id": "F4E2C61FA6000000000007D5831A00000000083CEEC600000000655DA309:763649230_66b5f02af5521234f6f28a23",
+                            "hostId": "F4E2C61FA6000000000007D5831A00000000083CEEC600000000655DA309:763649230",
+                            "siteId": "66b5f02af5521234f6f28a23",
+                            "networkIds": [],
+                            "routes": [
+                              "172.16.2.0/24"
+                            ],
+                            "primaryWan": "WAN",
+                            "wanFailover": false,
+                            "hubsPriority": null
+                          }
+                        ]
+                      },
+                      "httpStatusCode": 201,
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "The saved config. Its shape depends on type.",
+                      "oneOf": [
+                        {
+                          "title": "sdwan-hbsp",
+                          "description": "SD-WAN hub and spoke config.",
+                          "properties": {
+                            "id": {
+                              "description": "Unique identifier of the SD-WAN config",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "Name of the SD-WAN config",
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "Fabric type.",
+                              "enum": [
+                                "sdwan-hbsp"
+                              ],
+                              "type": "string"
+                            },
+                            "variant": {
+                              "description": "Variant of SD-WAN configuration",
+                              "enum": [
+                                "distributed",
+                                "failover",
+                                "single"
+                              ],
+                              "type": "string"
+                            },
+                            "settings": {
+                              "description": "Advanced settings",
+                              "properties": {
+                                "hubsInterconnect": {
+                                  "nullable": true,
+                                  "type": "boolean"
+                                },
+                                "spokeToHubTunnelsMode": {
+                                  "enum": [
+                                    "maxResiliency",
+                                    "redundant",
+                                    "scalable"
+                                  ],
+                                  "type": "string"
+                                },
+                                "spokesAutoScaleAndNatEnabled": {
+                                  "description": "Auto-assigns subnet and routes; otherwise, users enter them manually.",
+                                  "type": "boolean"
+                                },
+                                "spokesAutoScaleAndNatRange": {
+                                  "description": "Subnet in CIDR format, Example: 172.16.0.0/12",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "spokesIsolate": {
+                                  "description": "Setting for NET: Spokes can reach hubs but not other spokes.",
+                                  "type": "boolean"
+                                },
+                                "spokeStandardSettingsEnabled": {
+                                  "description": "Enable spoke standard settings",
+                                  "type": "boolean"
+                                },
+                                "spokeStandardSettingsValues": {
+                                  "description": "Spoke standard settings",
+                                  "nullable": true,
+                                  "properties": {
+                                    "primaryWan": {
+                                      "description": "Example: 'WAN'",
+                                      "nullable": true,
+                                      "type": "string"
+                                    },
+                                    "wanFailover": {
+                                      "description": "Use fail over WAN.",
+                                      "nullable": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object",
+                                  "x-properties-order": [
+                                    "primaryWan",
+                                    "wanFailover"
+                                  ]
+                                },
+                                "spokeToHubRouting": {
+                                  "enum": [
+                                    "custom",
+                                    "geo"
+                                  ],
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object",
+                              "x-properties-order": [
+                                "hubsInterconnect",
+                                "spokeToHubTunnelsMode",
+                                "spokesAutoScaleAndNatEnabled",
+                                "spokesAutoScaleAndNatRange",
+                                "spokesIsolate",
+                                "spokeStandardSettingsEnabled",
+                                "spokeStandardSettingsValues",
+                                "spokeToHubRouting"
+                              ]
+                            },
+                            "hubs": {
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "hostId": {
+                                    "type": "string"
+                                  },
+                                  "siteId": {
+                                    "type": "string"
+                                  },
+                                  "networkIds": {
+                                    "description": "Ids of networks belonging to the hub",
+                                    "items": {
+                                      "description": "Ids of networks belonging to the hub",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "routes": {
+                                    "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                    "items": {
+                                      "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "primaryWan": {
+                                    "description": "Example: 'WAN'",
+                                    "type": "string"
+                                  },
+                                  "wanFailover": {
+                                    "description": "Use fail over WAN.",
+                                    "type": "boolean"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "id",
+                                  "hostId",
+                                  "siteId",
+                                  "networkIds",
+                                  "routes",
+                                  "primaryWan",
+                                  "wanFailover"
+                                ]
+                              },
+                              "type": "array"
+                            },
+                            "spokes": {
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "hostId": {
+                                    "type": "string"
+                                  },
+                                  "siteId": {
+                                    "type": "string"
+                                  },
+                                  "networkIds": {
+                                    "description": "Ids of networks belonging to the spoke",
+                                    "items": {
+                                      "description": "Ids of networks belonging to the spoke",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "routes": {
+                                    "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                    "items": {
+                                      "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "primaryWan": {
+                                    "description": "Example: 'WAN'",
+                                    "type": "string"
+                                  },
+                                  "wanFailover": {
+                                    "description": "Use fail over WAN.",
+                                    "type": "boolean"
+                                  },
+                                  "hubsPriority": {
+                                    "description": "Non-null for distributed topology and spokeToHubRouting=custom",
+                                    "items": {
+                                      "description": "Non-null for distributed topology and spokeToHubRouting=custom",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "id",
+                                  "hostId",
+                                  "siteId",
+                                  "networkIds",
+                                  "routes",
+                                  "primaryWan",
+                                  "wanFailover",
+                                  "hubsPriority"
+                                ]
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "id",
+                            "name",
+                            "type",
+                            "variant",
+                            "settings",
+                            "hubs",
+                            "spokes"
+                          ]
+                        },
+                        {
+                          "title": "s2s-vpn",
+                          "description": "Site-to-site VPN config.",
+                          "properties": {
+                            "id": {
+                              "description": "Unique identifier of the config.",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "Name of the config.",
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "Fabric type.",
+                              "enum": [
+                                "s2s-vpn"
+                              ],
+                              "type": "string"
+                            },
+                            "orgId": {
+                              "description": "Organization identifier. Present for organization keys.",
+                              "type": "string"
+                            },
+                            "hosts": {
+                              "description": "Hosts in the mesh.",
+                              "items": {
+                                "properties": {
+                                  "hostId": {
+                                    "description": "Host identifier.",
+                                    "type": "string"
+                                  },
+                                  "hostName": {
+                                    "description": "Host name.",
+                                    "type": "string"
+                                  },
+                                  "sites": {
+                                    "items": {
+                                      "properties": {
+                                        "siteId": {
+                                          "description": "Site identifier.",
+                                          "type": "string"
+                                        },
+                                        "siteName": {
+                                          "description": "Site name.",
+                                          "type": "string"
+                                        },
+                                        "customMtu": {
+                                          "description": "Optional custom MTU; omitted when unset",
+                                          "nullable": true,
+                                          "type": "integer"
+                                        },
+                                        "ipv4MssClamp": {
+                                          "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                          "nullable": true,
+                                          "properties": {
+                                            "settingPreference": {
+                                              "enum": [
+                                                "CUSTOM",
+                                                "DISABLED"
+                                              ],
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "MSS value; present when settingPreference is CUSTOM",
+                                              "nullable": true,
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "type": "object",
+                                          "x-properties-order": [
+                                            "settingPreference",
+                                            "value"
+                                          ]
+                                        },
+                                        "networks": {
+                                          "items": {
+                                            "properties": {
+                                              "networkId": {
+                                                "description": "Network identifier.",
+                                                "type": "string"
+                                              },
+                                              "networkName": {
+                                                "description": "Network name.",
+                                                "type": "string"
+                                              },
+                                              "subnet": {
+                                                "description": "Network subnet in CIDR format.",
+                                                "type": "string"
+                                              },
+                                              "paused": {
+                                                "description": "Pause this network in the mesh.",
+                                                "type": "boolean"
+                                              }
+                                            },
+                                            "type": "object",
+                                            "x-properties-order": [
+                                              "networkId",
+                                              "networkName",
+                                              "subnet",
+                                              "paused"
+                                            ]
+                                          },
+                                          "type": "array"
+                                        }
+                                      },
+                                      "type": "object",
+                                      "x-properties-order": [
+                                        "siteId",
+                                        "siteName",
+                                        "customMtu",
+                                        "ipv4MssClamp",
+                                        "networks"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "hostId",
+                                  "hostName",
+                                  "sites"
+                                ]
+                              },
+                              "type": "array"
+                            },
+                            "devices": {
+                              "description": "Same content as hosts, under the earlier field names. Kept for backward compatibility; prefer hosts.",
+                              "items": {
+                                "properties": {
+                                  "hostId": {
+                                    "description": "Host identifier.",
+                                    "type": "string"
+                                  },
+                                  "deviceName": {
+                                    "description": "Host name.",
+                                    "type": "string"
+                                  },
+                                  "sites": {
+                                    "items": {
+                                      "properties": {
+                                        "siteId": {
+                                          "description": "Site identifier.",
+                                          "type": "string"
+                                        },
+                                        "siteName": {
+                                          "description": "Site name.",
+                                          "type": "string"
+                                        },
+                                        "customMtu": {
+                                          "description": "Optional custom MTU; omitted when unset",
+                                          "nullable": true,
+                                          "type": "integer"
+                                        },
+                                        "ipv4MssClamp": {
+                                          "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                          "nullable": true,
+                                          "properties": {
+                                            "settingPreference": {
+                                              "enum": [
+                                                "CUSTOM",
+                                                "DISABLED"
+                                              ],
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "MSS value; present when settingPreference is CUSTOM",
+                                              "nullable": true,
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "type": "object",
+                                          "x-properties-order": [
+                                            "settingPreference",
+                                            "value"
+                                          ]
+                                        },
+                                        "networks": {
+                                          "items": {
+                                            "properties": {
+                                              "networkId": {
+                                                "description": "Network identifier.",
+                                                "type": "string"
+                                              },
+                                              "networkName": {
+                                                "description": "Network name.",
+                                                "type": "string"
+                                              },
+                                              "subnet": {
+                                                "description": "Network subnet in CIDR format.",
+                                                "type": "string"
+                                              },
+                                              "paused": {
+                                                "description": "Pause this network in the mesh.",
+                                                "type": "boolean"
+                                              }
+                                            },
+                                            "type": "object",
+                                            "x-properties-order": [
+                                              "networkId",
+                                              "networkName",
+                                              "subnet",
+                                              "paused"
+                                            ]
+                                          },
+                                          "type": "array"
+                                        }
+                                      },
+                                      "type": "object",
+                                      "x-properties-order": [
+                                        "siteId",
+                                        "siteName",
+                                        "customMtu",
+                                        "ipv4MssClamp",
+                                        "networks"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "hostId",
+                                  "deviceName",
+                                  "sites"
+                                ]
+                              },
+                              "type": "array"
+                            },
+                            "underlays": {
+                              "description": "Underlay links. Omitted when empty.",
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "description": "Underlay identifier.",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "Underlay name.",
+                                    "type": "string"
+                                  },
+                                  "fromSite": {
+                                    "properties": {
+                                      "globalSiteId": {
+                                        "description": "{hostId}_{siteId} of the site.",
+                                        "type": "string"
+                                      },
+                                      "networkId": {
+                                        "description": "Network identifier.",
+                                        "type": "string"
+                                      },
+                                      "ipAddress": {
+                                        "description": "Endpoint IP address.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object",
+                                    "x-properties-order": [
+                                      "globalSiteId",
+                                      "networkId",
+                                      "ipAddress"
+                                    ]
+                                  },
+                                  "toSite": {
+                                    "properties": {
+                                      "globalSiteId": {
+                                        "description": "{hostId}_{siteId} of the site.",
+                                        "type": "string"
+                                      },
+                                      "networkId": {
+                                        "description": "Network identifier.",
+                                        "type": "string"
+                                      },
+                                      "ipAddress": {
+                                        "description": "Endpoint IP address.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object",
+                                    "x-properties-order": [
+                                      "globalSiteId",
+                                      "networkId",
+                                      "ipAddress"
+                                    ]
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "id",
+                                  "name",
+                                  "fromSite",
+                                  "toSite"
+                                ]
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "id",
+                            "name",
+                            "type",
+                            "orgId",
+                            "hosts",
+                            "devices",
+                            "underlays"
+                          ]
+                        }
+                      ]
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "data",
+                    "httpStatusCode",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "201"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "bad request": {
+                    "value": {
+                      "code": "parameter_invalid",
+                      "httpStatusCode": 400,
+                      "message": "type must be one of: sdwan-hbsp, s2s-vpn",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "400"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "code": "unauthorized",
+                      "httpStatusCode": 401,
+                      "message": "unauthorized",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "401"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "forbidden": {
+                    "value": {
+                      "code": "forbidden",
+                      "httpStatusCode": 403,
+                      "message": "insufficient permissions",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Machine-readable error code, e.g. forbidden",
+                      "type": "string"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "403"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "rate limit": {
+                    "value": {
+                      "code": "rate_limit",
+                      "httpStatusCode": 429,
+                      "message": "rate limit exceeded, retry after 5.372786998s",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "429",
+            "headers": {
+              "Retry-After": {
+                "example": "5",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "failed to create network cloud SD-WAN config": {
+                    "value": {
+                      "code": "server_error",
+                      "httpStatusCode": 500,
+                      "message": "failed to create network cloud SD-WAN config",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "500"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "bad gateway": {
+                    "value": {
+                      "code": "bad_gateway",
+                      "httpStatusCode": 502,
+                      "message": "bad gateway",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "502"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "upstream timeout": {
+                    "value": {
+                      "code": "upstream_timeout",
+                      "httpStatusCode": 504,
+                      "message": "upstream timeout",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "504"
+          }
+        },
+        "summary": "Create SD-WAN Config",
+        "tags": [
+          "SD-WAN Configs"
+        ],
+        "x-position": 16
       }
     },
     "/v1/sd-wan-configs/{id}": {
+      "delete": {
+        "description": "Deletes a fabric configuration by ID (SD-WAN hub & spoke or S2S-VPN mesh). Returns 204 with no body on success, 404 when no configuration matches the ID. Requires an API key with Site Manager **Read & Write** access; a Read Only key gets `403 Forbidden`. See Getting Started for how to create one.",
+        "operationId": "deleteSDWanConfig",
+        "parameters": [
+          {
+            "description": "Unique identifier of the configuration (SD-WAN or S2S-VPN)",
+            "example": "9304163b-680d-4de8-a7a0-7617e328911d",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "ok": {
+                    "value": {}
+                  }
+                },
+                "schema": {}
+              }
+            },
+            "description": "204"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "code": "unauthorized",
+                      "httpStatusCode": 401,
+                      "message": "unauthorized",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "401"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "forbidden": {
+                    "value": {
+                      "code": "forbidden",
+                      "httpStatusCode": 403,
+                      "message": "insufficient permissions",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Machine-readable error code, e.g. `forbidden`",
+                      "type": "string"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "403"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "config not found": {
+                    "value": {
+                      "code": "not_found",
+                      "httpStatusCode": 404,
+                      "message": "config not found",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "404"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "rate limit": {
+                    "value": {
+                      "code": "rate_limit",
+                      "httpStatusCode": 429,
+                      "message": "rate limit exceeded, retry after 5.372786998s",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "429",
+            "headers": {
+              "Retry-After": {
+                "example": "5",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "failed to delete network cloud SD-WAN config": {
+                    "value": {
+                      "code": "server_error",
+                      "httpStatusCode": 500,
+                      "message": "failed to delete network cloud SD-WAN config",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "500"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "bad gateway": {
+                    "value": {
+                      "code": "bad_gateway",
+                      "httpStatusCode": 502,
+                      "message": "bad gateway",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "502"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "upstream timeout": {
+                    "value": {
+                      "code": "upstream_timeout",
+                      "httpStatusCode": 504,
+                      "message": "upstream timeout",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "504"
+          }
+        },
+        "summary": "Delete SD-WAN Config",
+        "tags": [
+          "SD-WAN Configs"
+        ],
+        "x-position": 18
+      },
       "get": {
         "description": "Retrieves detailed information about a specific SD-WAN configuration by ID.",
         "operationId": "getSDWanConfigByID",
@@ -2751,20 +4857,16 @@
                         "type": {
                           "description": "Type of SD-WAN config - Currently only supports sdwan-hbsp",
                           "enum": [
-                            [
-                              "sdwan-hbsp"
-                            ]
+                            "sdwan-hbsp"
                           ],
                           "type": "string"
                         },
                         "variant": {
                           "description": "Variant of SD-WAN configuration",
                           "enum": [
-                            [
-                              "distributed",
-                              "failover",
-                              "single"
-                            ]
+                            "distributed",
+                            "failover",
+                            "single"
                           ],
                           "type": "string"
                         },
@@ -2777,11 +4879,9 @@
                             },
                             "spokeToHubTunnelsMode": {
                               "enum": [
-                                [
-                                  "maxResiliency",
-                                  "redundant",
-                                  "scalable"
-                                ]
+                                "maxResiliency",
+                                "redundant",
+                                "scalable"
                               ],
                               "type": "string"
                             },
@@ -2825,10 +4925,8 @@
                             },
                             "spokeToHubRouting": {
                               "enum": [
-                                [
-                                  "custom",
-                                  "geo"
-                                ]
+                                "custom",
+                                "geo"
                               ],
                               "nullable": true,
                               "type": "string"
@@ -3212,7 +5310,1427 @@
           }
         },
         "summary": "Get SD-WAN Config by ID",
+        "tags": [
+          "SD-WAN Configs"
+        ],
         "x-position": 8
+      },
+      "put": {
+        "description": "$3b",
+        "operationId": "updateSDWanConfig",
+        "parameters": [
+          {
+            "description": "Unique identifier of the configuration (SD-WAN or S2S-VPN)",
+            "example": "9304163b-680d-4de8-a7a0-7617e328911d",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "type": "sdwan-hbsp",
+                "name": "First SDWAN",
+                "variant": "single",
+                "settings": {
+                  "hubsInterconnect": null,
+                  "spokeToHubTunnelsMode": "maxResiliency",
+                  "spokesAutoScaleAndNatEnabled": true,
+                  "spokesAutoScaleAndNatRange": "172.16.0.0/12",
+                  "spokesIsolate": false,
+                  "spokeStandardSettingsEnabled": false,
+                  "spokeStandardSettingsValues": null,
+                  "spokeToHubRouting": null
+                },
+                "hubs": [
+                  {
+                    "hostId": "28704E7450B6000000000848BE540000000008B962360000000066CFB395:391229672",
+                    "siteId": "68d6479e89f8352c8ccab215",
+                    "networkIds": [
+                      "6a82f80b260b1efe97383557"
+                    ],
+                    "primaryWan": "WAN"
+                  }
+                ],
+                "spokes": [
+                  {
+                    "hostId": "9C05D6CBFB510000000008154CAB000000000883145C000000006653DA51:1294709346",
+                    "siteId": "696f494e8c7f991cf525b4ea",
+                    "routes": [
+                      "10.32.1.0/24"
+                    ],
+                    "primaryWan": "WAN"
+                  }
+                ]
+              },
+              "schema": {
+                "properties": {
+                  "type": {
+                    "description": "Fabric type discriminator. Immutable after creation.",
+                    "enum": [
+                      "sdwan-hbsp",
+                      "s2s-vpn"
+                    ],
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the config",
+                    "type": "string"
+                  },
+                  "variant": {
+                    "description": "Variant of SD-WAN configuration",
+                    "enum": [
+                      "distributed",
+                      "failover",
+                      "single"
+                    ],
+                    "type": "string"
+                  },
+                  "settings": {
+                    "description": "Advanced settings",
+                    "nullable": true,
+                    "properties": {
+                      "hubsInterconnect": {
+                        "nullable": true,
+                        "type": "boolean"
+                      },
+                      "spokeToHubTunnelsMode": {
+                        "enum": [
+                          "maxResiliency",
+                          "redundant",
+                          "scalable"
+                        ],
+                        "type": "string"
+                      },
+                      "spokesAutoScaleAndNatEnabled": {
+                        "description": "Auto-assigns subnet and routes; otherwise, users enter them manually.",
+                        "type": "boolean"
+                      },
+                      "spokesAutoScaleAndNatRange": {
+                        "description": "Subnet in CIDR format, Example: 172.16.0.0/12",
+                        "nullable": true,
+                        "type": "string"
+                      },
+                      "spokesIsolate": {
+                        "description": "Setting for NET: Spokes can reach hubs but not other spokes.",
+                        "type": "boolean"
+                      },
+                      "spokeStandardSettingsEnabled": {
+                        "description": "Enable spoke standard settings",
+                        "type": "boolean"
+                      },
+                      "spokeStandardSettingsValues": {
+                        "description": "Spoke standard settings",
+                        "nullable": true,
+                        "properties": {
+                          "primaryWan": {
+                            "description": "Example: 'WAN'",
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "wanFailover": {
+                            "description": "Use fail over WAN.",
+                            "nullable": true,
+                            "type": "boolean"
+                          }
+                        },
+                        "type": "object",
+                        "x-properties-order": [
+                          "primaryWan",
+                          "wanFailover"
+                        ]
+                      },
+                      "spokeToHubRouting": {
+                        "enum": [
+                          "custom",
+                          "geo"
+                        ],
+                        "nullable": true,
+                        "type": "string"
+                      }
+                    },
+                    "type": "object",
+                    "x-properties-order": [
+                      "hubsInterconnect",
+                      "spokeToHubTunnelsMode",
+                      "spokesAutoScaleAndNatEnabled",
+                      "spokesAutoScaleAndNatRange",
+                      "spokesIsolate",
+                      "spokeStandardSettingsEnabled",
+                      "spokeStandardSettingsValues",
+                      "spokeToHubRouting"
+                    ]
+                  },
+                  "hubs": {
+                    "description": "Hub entries (sdwan-hbsp only)",
+                    "items": {
+                      "description": "Hub entries (sdwan-hbsp only)",
+                      "properties": {
+                        "hostId": {
+                          "description": "Host identifier",
+                          "type": "string"
+                        },
+                        "siteId": {
+                          "description": "Site identifier",
+                          "type": "string"
+                        },
+                        "networkIds": {
+                          "description": "Ids of networks belonging to this hub/spoke",
+                          "items": {
+                            "description": "Ids of networks belonging to this hub/spoke",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "routes": {
+                          "description": "Subnets in CIDR format: 10.0.0.0/24",
+                          "items": {
+                            "description": "Subnets in CIDR format: 10.0.0.0/24",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "primaryWan": {
+                          "description": "Example: 'WAN'",
+                          "type": "string"
+                        },
+                        "wanFailover": {
+                          "description": "Use fail over WAN.",
+                          "type": "boolean"
+                        },
+                        "hubsPriority": {
+                          "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                          "items": {
+                            "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "hostId",
+                        "siteId",
+                        "networkIds",
+                        "routes",
+                        "primaryWan",
+                        "wanFailover",
+                        "hubsPriority"
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "spokes": {
+                    "description": "Spoke entries (sdwan-hbsp only)",
+                    "items": {
+                      "description": "Spoke entries (sdwan-hbsp only)",
+                      "properties": {
+                        "hostId": {
+                          "description": "Host identifier",
+                          "type": "string"
+                        },
+                        "siteId": {
+                          "description": "Site identifier",
+                          "type": "string"
+                        },
+                        "networkIds": {
+                          "description": "Ids of networks belonging to this hub/spoke",
+                          "items": {
+                            "description": "Ids of networks belonging to this hub/spoke",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "routes": {
+                          "description": "Subnets in CIDR format: 10.0.0.0/24",
+                          "items": {
+                            "description": "Subnets in CIDR format: 10.0.0.0/24",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "primaryWan": {
+                          "description": "Example: 'WAN'",
+                          "type": "string"
+                        },
+                        "wanFailover": {
+                          "description": "Use fail over WAN.",
+                          "type": "boolean"
+                        },
+                        "hubsPriority": {
+                          "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                          "items": {
+                            "description": "Spoke-only; non-null for distributed topology and spokeToHubRouting=custom",
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "hostId",
+                        "siteId",
+                        "networkIds",
+                        "routes",
+                        "primaryWan",
+                        "wanFailover",
+                        "hubsPriority"
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "hosts": {
+                    "description": "Host entries (s2s-vpn only)",
+                    "items": {
+                      "description": "Host entries (s2s-vpn only)",
+                      "properties": {
+                        "hostId": {
+                          "description": "Host identifier (upstream deviceId)",
+                          "type": "string"
+                        },
+                        "hostName": {
+                          "type": "string"
+                        },
+                        "sites": {
+                          "items": {
+                            "properties": {
+                              "siteId": {
+                                "type": "string"
+                              },
+                              "siteName": {
+                                "type": "string"
+                              },
+                              "customMtu": {
+                                "description": "Optional custom MTU; omitted when unset",
+                                "nullable": true,
+                                "type": "integer"
+                              },
+                              "ipv4MssClamp": {
+                                "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                "nullable": true,
+                                "properties": {
+                                  "settingPreference": {
+                                    "enum": [
+                                      "CUSTOM",
+                                      "DISABLED"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "description": "MSS value; present when settingPreference is CUSTOM",
+                                    "nullable": true,
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "settingPreference",
+                                  "value"
+                                ]
+                              },
+                              "networks": {
+                                "items": {
+                                  "properties": {
+                                    "networkId": {
+                                      "type": "string"
+                                    },
+                                    "networkName": {
+                                      "type": "string"
+                                    },
+                                    "subnet": {
+                                      "type": "string"
+                                    },
+                                    "paused": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object",
+                                  "x-properties-order": [
+                                    "networkId",
+                                    "networkName",
+                                    "subnet",
+                                    "paused"
+                                  ]
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object",
+                            "x-properties-order": [
+                              "siteId",
+                              "siteName",
+                              "customMtu",
+                              "ipv4MssClamp",
+                              "networks"
+                            ]
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "hostId",
+                        "hostName",
+                        "sites"
+                      ]
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "type",
+                  "name",
+                  "variant",
+                  "settings",
+                  "hubs",
+                  "spokes",
+                  "hosts"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "updated - s2s-vpn": {
+                    "value": {
+                      "data": {
+                        "id": "d5a1f52b-9e3b-4b7d-9d1a-2f9b4c6e7a8d",
+                        "name": "Mesh test",
+                        "type": "s2s-vpn",
+                        "devices": [
+                          {
+                            "hostId": "28704E7450B6000000000848BE540000000008B962360000000066CFB395:391229672",
+                            "deviceName": "UDM SE",
+                            "sites": [
+                              {
+                                "siteId": "68d6479e89f8352c8ccab215",
+                                "siteName": "HQ",
+                                "networks": [
+                                  {
+                                    "networkId": "6a82f806260b1efe97383551",
+                                    "networkName": "Default",
+                                    "subnet": "10.1.0.0/24",
+                                    "paused": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "hosts": [
+                          {
+                            "hostId": "28704E7450B6000000000848BE540000000008B962360000000066CFB395:391229672",
+                            "hostName": "UDM SE",
+                            "sites": [
+                              {
+                                "siteId": "68d6479e89f8352c8ccab215",
+                                "siteName": "HQ",
+                                "networks": [
+                                  {
+                                    "networkId": "6a82f806260b1efe97383551",
+                                    "networkName": "Default",
+                                    "subnet": "10.1.0.0/24",
+                                    "paused": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "httpStatusCode": 200,
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  },
+                  "updated - sdwan-hbsp": {
+                    "value": {
+                      "data": {
+                        "id": "b344034f-2636-478c-8c7a-e3350f8ed37a",
+                        "name": "RS test",
+                        "type": "sdwan-hbsp",
+                        "variant": "single",
+                        "settings": {
+                          "hubsInterconnect": null,
+                          "spokeToHubTunnelsMode": "scalable",
+                          "spokesAutoScaleAndNatEnabled": true,
+                          "spokesAutoScaleAndNatRange": "172.16.0.0/12",
+                          "spokesIsolate": true,
+                          "spokeStandardSettingsEnabled": false,
+                          "spokeStandardSettingsValues": null,
+                          "spokeToHubRouting": "geo"
+                        },
+                        "hubs": [
+                          {
+                            "id": "9C05D6B1DA7100000000080A820B000000000877B4A4000000006634E113:779231894_670d14b2b4e979611b761866",
+                            "hostId": "9C05D6B1DA7100000000080A820B000000000877B4A4000000006634E113:779231894",
+                            "siteId": "670d14b2b4e979611b761866",
+                            "networkIds": [
+                              "670d14deb4e979611b761880"
+                            ],
+                            "routes": [],
+                            "primaryWan": "WAN",
+                            "wanFailover": false
+                          }
+                        ],
+                        "spokes": [
+                          {
+                            "id": "28704E43D00C0000000008339D3C0000000008A2F4D300000000669FE9E7:1731456649_670d153bf6db0d4204f8d150",
+                            "hostId": "28704E43D00C0000000008339D3C0000000008A2F4D300000000669FE9E7:1731456649",
+                            "siteId": "670d153bf6db0d4204f8d150",
+                            "networkIds": [],
+                            "routes": [
+                              "172.16.1.0/24"
+                            ],
+                            "primaryWan": "WAN",
+                            "wanFailover": false,
+                            "hubsPriority": null
+                          },
+                          {
+                            "id": "F4E2C61FA6000000000007D5831A00000000083CEEC600000000655DA309:763649230_66b5f02af5521234f6f28a23",
+                            "hostId": "F4E2C61FA6000000000007D5831A00000000083CEEC600000000655DA309:763649230",
+                            "siteId": "66b5f02af5521234f6f28a23",
+                            "networkIds": [],
+                            "routes": [
+                              "172.16.2.0/24"
+                            ],
+                            "primaryWan": "WAN",
+                            "wanFailover": false,
+                            "hubsPriority": null
+                          }
+                        ]
+                      },
+                      "httpStatusCode": 200,
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "The saved config. Its shape depends on type.",
+                      "oneOf": [
+                        {
+                          "title": "sdwan-hbsp",
+                          "description": "SD-WAN hub and spoke config.",
+                          "properties": {
+                            "id": {
+                              "description": "Unique identifier of the SD-WAN config",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "Name of the SD-WAN config",
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "Fabric type.",
+                              "enum": [
+                                "sdwan-hbsp"
+                              ],
+                              "type": "string"
+                            },
+                            "variant": {
+                              "description": "Variant of SD-WAN configuration",
+                              "enum": [
+                                "distributed",
+                                "failover",
+                                "single"
+                              ],
+                              "type": "string"
+                            },
+                            "settings": {
+                              "description": "Advanced settings",
+                              "properties": {
+                                "hubsInterconnect": {
+                                  "nullable": true,
+                                  "type": "boolean"
+                                },
+                                "spokeToHubTunnelsMode": {
+                                  "enum": [
+                                    "maxResiliency",
+                                    "redundant",
+                                    "scalable"
+                                  ],
+                                  "type": "string"
+                                },
+                                "spokesAutoScaleAndNatEnabled": {
+                                  "description": "Auto-assigns subnet and routes; otherwise, users enter them manually.",
+                                  "type": "boolean"
+                                },
+                                "spokesAutoScaleAndNatRange": {
+                                  "description": "Subnet in CIDR format, Example: 172.16.0.0/12",
+                                  "nullable": true,
+                                  "type": "string"
+                                },
+                                "spokesIsolate": {
+                                  "description": "Setting for NET: Spokes can reach hubs but not other spokes.",
+                                  "type": "boolean"
+                                },
+                                "spokeStandardSettingsEnabled": {
+                                  "description": "Enable spoke standard settings",
+                                  "type": "boolean"
+                                },
+                                "spokeStandardSettingsValues": {
+                                  "description": "Spoke standard settings",
+                                  "nullable": true,
+                                  "properties": {
+                                    "primaryWan": {
+                                      "description": "Example: 'WAN'",
+                                      "nullable": true,
+                                      "type": "string"
+                                    },
+                                    "wanFailover": {
+                                      "description": "Use fail over WAN.",
+                                      "nullable": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object",
+                                  "x-properties-order": [
+                                    "primaryWan",
+                                    "wanFailover"
+                                  ]
+                                },
+                                "spokeToHubRouting": {
+                                  "enum": [
+                                    "custom",
+                                    "geo"
+                                  ],
+                                  "nullable": true,
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object",
+                              "x-properties-order": [
+                                "hubsInterconnect",
+                                "spokeToHubTunnelsMode",
+                                "spokesAutoScaleAndNatEnabled",
+                                "spokesAutoScaleAndNatRange",
+                                "spokesIsolate",
+                                "spokeStandardSettingsEnabled",
+                                "spokeStandardSettingsValues",
+                                "spokeToHubRouting"
+                              ]
+                            },
+                            "hubs": {
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "hostId": {
+                                    "type": "string"
+                                  },
+                                  "siteId": {
+                                    "type": "string"
+                                  },
+                                  "networkIds": {
+                                    "description": "Ids of networks belonging to the hub",
+                                    "items": {
+                                      "description": "Ids of networks belonging to the hub",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "routes": {
+                                    "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                    "items": {
+                                      "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "primaryWan": {
+                                    "description": "Example: 'WAN'",
+                                    "type": "string"
+                                  },
+                                  "wanFailover": {
+                                    "description": "Use fail over WAN.",
+                                    "type": "boolean"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "id",
+                                  "hostId",
+                                  "siteId",
+                                  "networkIds",
+                                  "routes",
+                                  "primaryWan",
+                                  "wanFailover"
+                                ]
+                              },
+                              "type": "array"
+                            },
+                            "spokes": {
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "hostId": {
+                                    "type": "string"
+                                  },
+                                  "siteId": {
+                                    "type": "string"
+                                  },
+                                  "networkIds": {
+                                    "description": "Ids of networks belonging to the spoke",
+                                    "items": {
+                                      "description": "Ids of networks belonging to the spoke",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "routes": {
+                                    "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                    "items": {
+                                      "description": "Subnets in CIDR format: 10.0.0.0/24",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "primaryWan": {
+                                    "description": "Example: 'WAN'",
+                                    "type": "string"
+                                  },
+                                  "wanFailover": {
+                                    "description": "Use fail over WAN.",
+                                    "type": "boolean"
+                                  },
+                                  "hubsPriority": {
+                                    "description": "Non-null for distributed topology and spokeToHubRouting=custom",
+                                    "items": {
+                                      "description": "Non-null for distributed topology and spokeToHubRouting=custom",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "id",
+                                  "hostId",
+                                  "siteId",
+                                  "networkIds",
+                                  "routes",
+                                  "primaryWan",
+                                  "wanFailover",
+                                  "hubsPriority"
+                                ]
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "id",
+                            "name",
+                            "type",
+                            "variant",
+                            "settings",
+                            "hubs",
+                            "spokes"
+                          ]
+                        },
+                        {
+                          "title": "s2s-vpn",
+                          "description": "Site-to-site VPN config.",
+                          "properties": {
+                            "id": {
+                              "description": "Unique identifier of the config.",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "Name of the config.",
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "Fabric type.",
+                              "enum": [
+                                "s2s-vpn"
+                              ],
+                              "type": "string"
+                            },
+                            "orgId": {
+                              "description": "Organization identifier. Present for organization keys.",
+                              "type": "string"
+                            },
+                            "hosts": {
+                              "description": "Hosts in the mesh.",
+                              "items": {
+                                "properties": {
+                                  "hostId": {
+                                    "description": "Host identifier.",
+                                    "type": "string"
+                                  },
+                                  "hostName": {
+                                    "description": "Host name.",
+                                    "type": "string"
+                                  },
+                                  "sites": {
+                                    "items": {
+                                      "properties": {
+                                        "siteId": {
+                                          "description": "Site identifier.",
+                                          "type": "string"
+                                        },
+                                        "siteName": {
+                                          "description": "Site name.",
+                                          "type": "string"
+                                        },
+                                        "customMtu": {
+                                          "description": "Optional custom MTU; omitted when unset",
+                                          "nullable": true,
+                                          "type": "integer"
+                                        },
+                                        "ipv4MssClamp": {
+                                          "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                          "nullable": true,
+                                          "properties": {
+                                            "settingPreference": {
+                                              "enum": [
+                                                "CUSTOM",
+                                                "DISABLED"
+                                              ],
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "MSS value; present when settingPreference is CUSTOM",
+                                              "nullable": true,
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "type": "object",
+                                          "x-properties-order": [
+                                            "settingPreference",
+                                            "value"
+                                          ]
+                                        },
+                                        "networks": {
+                                          "items": {
+                                            "properties": {
+                                              "networkId": {
+                                                "description": "Network identifier.",
+                                                "type": "string"
+                                              },
+                                              "networkName": {
+                                                "description": "Network name.",
+                                                "type": "string"
+                                              },
+                                              "subnet": {
+                                                "description": "Network subnet in CIDR format.",
+                                                "type": "string"
+                                              },
+                                              "paused": {
+                                                "description": "Pause this network in the mesh.",
+                                                "type": "boolean"
+                                              }
+                                            },
+                                            "type": "object",
+                                            "x-properties-order": [
+                                              "networkId",
+                                              "networkName",
+                                              "subnet",
+                                              "paused"
+                                            ]
+                                          },
+                                          "type": "array"
+                                        }
+                                      },
+                                      "type": "object",
+                                      "x-properties-order": [
+                                        "siteId",
+                                        "siteName",
+                                        "customMtu",
+                                        "ipv4MssClamp",
+                                        "networks"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "hostId",
+                                  "hostName",
+                                  "sites"
+                                ]
+                              },
+                              "type": "array"
+                            },
+                            "devices": {
+                              "description": "Same content as hosts, under the earlier field names. Kept for backward compatibility; prefer hosts.",
+                              "items": {
+                                "properties": {
+                                  "hostId": {
+                                    "description": "Host identifier.",
+                                    "type": "string"
+                                  },
+                                  "deviceName": {
+                                    "description": "Host name.",
+                                    "type": "string"
+                                  },
+                                  "sites": {
+                                    "items": {
+                                      "properties": {
+                                        "siteId": {
+                                          "description": "Site identifier.",
+                                          "type": "string"
+                                        },
+                                        "siteName": {
+                                          "description": "Site name.",
+                                          "type": "string"
+                                        },
+                                        "customMtu": {
+                                          "description": "Optional custom MTU; omitted when unset",
+                                          "nullable": true,
+                                          "type": "integer"
+                                        },
+                                        "ipv4MssClamp": {
+                                          "description": "Optional IPv4 MSS clamp; omitted when unset",
+                                          "nullable": true,
+                                          "properties": {
+                                            "settingPreference": {
+                                              "enum": [
+                                                "CUSTOM",
+                                                "DISABLED"
+                                              ],
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "MSS value; present when settingPreference is CUSTOM",
+                                              "nullable": true,
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "type": "object",
+                                          "x-properties-order": [
+                                            "settingPreference",
+                                            "value"
+                                          ]
+                                        },
+                                        "networks": {
+                                          "items": {
+                                            "properties": {
+                                              "networkId": {
+                                                "description": "Network identifier.",
+                                                "type": "string"
+                                              },
+                                              "networkName": {
+                                                "description": "Network name.",
+                                                "type": "string"
+                                              },
+                                              "subnet": {
+                                                "description": "Network subnet in CIDR format.",
+                                                "type": "string"
+                                              },
+                                              "paused": {
+                                                "description": "Pause this network in the mesh.",
+                                                "type": "boolean"
+                                              }
+                                            },
+                                            "type": "object",
+                                            "x-properties-order": [
+                                              "networkId",
+                                              "networkName",
+                                              "subnet",
+                                              "paused"
+                                            ]
+                                          },
+                                          "type": "array"
+                                        }
+                                      },
+                                      "type": "object",
+                                      "x-properties-order": [
+                                        "siteId",
+                                        "siteName",
+                                        "customMtu",
+                                        "ipv4MssClamp",
+                                        "networks"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "hostId",
+                                  "deviceName",
+                                  "sites"
+                                ]
+                              },
+                              "type": "array"
+                            },
+                            "underlays": {
+                              "description": "Underlay links. Omitted when empty.",
+                              "items": {
+                                "properties": {
+                                  "id": {
+                                    "description": "Underlay identifier.",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "Underlay name.",
+                                    "type": "string"
+                                  },
+                                  "fromSite": {
+                                    "properties": {
+                                      "globalSiteId": {
+                                        "description": "{hostId}_{siteId} of the site.",
+                                        "type": "string"
+                                      },
+                                      "networkId": {
+                                        "description": "Network identifier.",
+                                        "type": "string"
+                                      },
+                                      "ipAddress": {
+                                        "description": "Endpoint IP address.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object",
+                                    "x-properties-order": [
+                                      "globalSiteId",
+                                      "networkId",
+                                      "ipAddress"
+                                    ]
+                                  },
+                                  "toSite": {
+                                    "properties": {
+                                      "globalSiteId": {
+                                        "description": "{hostId}_{siteId} of the site.",
+                                        "type": "string"
+                                      },
+                                      "networkId": {
+                                        "description": "Network identifier.",
+                                        "type": "string"
+                                      },
+                                      "ipAddress": {
+                                        "description": "Endpoint IP address.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object",
+                                    "x-properties-order": [
+                                      "globalSiteId",
+                                      "networkId",
+                                      "ipAddress"
+                                    ]
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "id",
+                                  "name",
+                                  "fromSite",
+                                  "toSite"
+                                ]
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "id",
+                            "name",
+                            "type",
+                            "orgId",
+                            "hosts",
+                            "devices",
+                            "underlays"
+                          ]
+                        }
+                      ]
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "data",
+                    "httpStatusCode",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "200"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "bad request": {
+                    "value": {
+                      "code": "parameter_invalid",
+                      "httpStatusCode": 400,
+                      "message": "type must match the existing config's type",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "400"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "code": "unauthorized",
+                      "httpStatusCode": 401,
+                      "message": "unauthorized",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "401"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "forbidden": {
+                    "value": {
+                      "code": "forbidden",
+                      "httpStatusCode": 403,
+                      "message": "insufficient permissions",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Machine-readable error code, e.g. forbidden",
+                      "type": "string"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "403"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "config not found": {
+                    "value": {
+                      "code": "not_found",
+                      "httpStatusCode": 404,
+                      "message": "config not found",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "404"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "rate limit": {
+                    "value": {
+                      "code": "rate_limit",
+                      "httpStatusCode": 429,
+                      "message": "rate limit exceeded, retry after 5.372786998s",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "429",
+            "headers": {
+              "Retry-After": {
+                "example": "5",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "failed to update network cloud SD-WAN config": {
+                    "value": {
+                      "code": "server_error",
+                      "httpStatusCode": 500,
+                      "message": "failed to update network cloud SD-WAN config",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "500"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "bad gateway": {
+                    "value": {
+                      "code": "bad_gateway",
+                      "httpStatusCode": 502,
+                      "message": "bad gateway",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "502"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "upstream timeout": {
+                    "value": {
+                      "code": "upstream_timeout",
+                      "httpStatusCode": 504,
+                      "message": "upstream timeout",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "504"
+          }
+        },
+        "summary": "Update SD-WAN Config",
+        "tags": [
+          "SD-WAN Configs"
+        ],
+        "x-position": 17
       }
     },
     "/v1/sd-wan-configs/{id}/status": {
@@ -3561,15 +7079,13 @@
                               "applyStatus": {
                                 "description": "The current status of the hub configuration application.",
                                 "enum": [
-                                  [
-                                    "ok",
-                                    "creating",
-                                    "updating",
-                                    "removing",
-                                    "createFailed",
-                                    "updateFailed",
-                                    "removeFailed"
-                                  ]
+                                  "ok",
+                                  "creating",
+                                  "updating",
+                                  "removing",
+                                  "createFailed",
+                                  "updateFailed",
+                                  "removeFailed"
                                 ],
                                 "type": "string"
                               }
@@ -3785,11 +7301,9 @@
                                           "status": {
                                             "description": "The current status of the tunnel connection.",
                                             "enum": [
-                                              [
-                                                "connected",
-                                                "disconnected",
-                                                "pending"
-                                              ]
+                                              "connected",
+                                              "disconnected",
+                                              "pending"
                                             ],
                                             "type": "string"
                                           }
@@ -3815,15 +7329,13 @@
                               "applyStatus": {
                                 "description": "The current status of the hub configuration application.",
                                 "enum": [
-                                  [
-                                    "ok",
-                                    "creating",
-                                    "updating",
-                                    "removing",
-                                    "createFailed",
-                                    "updateFailed",
-                                    "removeFailed"
-                                  ]
+                                  "ok",
+                                  "creating",
+                                  "updating",
+                                  "removing",
+                                  "createFailed",
+                                  "updateFailed",
+                                  "removeFailed"
                                 ],
                                 "type": "string"
                               }
@@ -3855,11 +7367,9 @@
                         "generateStatus": {
                           "description": "The status of the configuration generation process.",
                           "enum": [
-                            [
-                              "OK",
-                              "GENERATING",
-                              "GENERATE_FAILED"
-                            ]
+                            "OK",
+                            "GENERATING",
+                            "GENERATE_FAILED"
                           ],
                           "type": "string"
                         },
@@ -4144,6 +7654,9 @@
           }
         },
         "summary": "Get SD-WAN Config Status",
+        "tags": [
+          "SD-WAN Configs"
+        ],
         "x-position": 9
       }
     },
@@ -4490,7 +8003,468 @@
           }
         },
         "summary": "List Sites",
+        "tags": [
+          "Hosts & Sites"
+        ],
         "x-position": 3
+      }
+    },
+    "/v1/whoami": {
+      "get": {
+        "description": "Returns the calling key's type, owner, granted scopes, and the API surfaces it can actually reach. Requires a valid key but no particular permission, so a caller can always establish what it is allowed to do instead of inferring it from denials. Reports only the credential presented on the request — it is not a listing of the account's other keys, which remains the SSO-authenticated keys API. The secret itself is never returned.",
+        "operationId": "whoami",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "ok": {
+                    "value": {
+                      "data": {
+                        "key": {
+                          "id": "661900ae6aec8f548d49fd54",
+                          "type": "ORG",
+                          "expiresAt": null
+                        },
+                        "principal": {
+                          "orgId": "661900ae6aec8f548d49fd54",
+                          "userId": null
+                        },
+                        "grants": {
+                          "appScope": [
+                            "fabric",
+                            "network",
+                            "protect"
+                          ],
+                          "hosts": {
+                            "wildcard": false,
+                            "count": 4
+                          },
+                          "scope": [
+                            "read:all"
+                          ],
+                          "subscriberGroups": {
+                            "wildcard": false,
+                            "count": 0
+                          }
+                        },
+                        "reach": [
+                          {
+                            "surface": "site-manager",
+                            "allowed": true,
+                            "reason": "v1 keys are read-only on Site Manager, so writes are refused",
+                            "writes": false
+                          },
+                          {
+                            "surface": "connector",
+                            "allowed": true,
+                            "reason": "every route of the applications in scope is admitted, their private (undocumented) APIs included",
+                            "applications": [
+                              "network",
+                              "protect"
+                            ],
+                            "writes": true
+                          },
+                          {
+                            "surface": "mobility",
+                            "allowed": false,
+                            "reason": "appScope does not include \"mobility\""
+                          },
+                          {
+                            "surface": "carrier",
+                            "allowed": false,
+                            "reason": "requires an ISP-type key"
+                          }
+                        ]
+                      },
+                      "httpStatusCode": 200,
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "description": "Generic response data, specific schema depends on the endpoint",
+                      "properties": {
+                        "key": {
+                          "properties": {
+                            "id": {
+                              "description": "Display id of the calling key. Never the secret.",
+                              "type": "string"
+                            },
+                            "type": {
+                              "description": "API key type.",
+                              "enum": [
+                                "SITE_MANAGER",
+                                "ORG",
+                                "MOBILITY",
+                                "ISP"
+                              ],
+                              "type": "string"
+                            },
+                            "expiresAt": {
+                              "description": "Expiry, or null when the key never expires.",
+                              "format": "date-time",
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "id",
+                            "type",
+                            "expiresAt"
+                          ]
+                        },
+                        "principal": {
+                          "properties": {
+                            "orgId": {
+                              "description": "Owning organization, or null for a personal key.",
+                              "nullable": true,
+                              "type": "string"
+                            },
+                            "userId": {
+                              "description": "Owning user, when the key resolves to one.",
+                              "nullable": true,
+                              "type": "string"
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "orgId",
+                            "userId"
+                          ]
+                        },
+                        "grants": {
+                          "description": "v1 authorization state. Empty for a v2 key, which reports keyGrants instead.",
+                          "properties": {
+                            "appScope": {
+                              "description": "Application scopes granted to the key.",
+                              "items": {
+                                "description": "Application scopes granted to the key.",
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "hosts": {
+                              "description": "Console scope. Summarised, not enumerated.",
+                              "properties": {
+                                "wildcard": {
+                                  "description": "True when the scope is unrestricted rather than an enumerated set.",
+                                  "type": "boolean"
+                                },
+                                "count": {
+                                  "description": "Number of entries. Zero when Wildcard is true, or when nothing is scoped.",
+                                  "type": "integer"
+                                }
+                              },
+                              "type": "object",
+                              "x-properties-order": [
+                                "wildcard",
+                                "count"
+                              ]
+                            },
+                            "scope": {
+                              "description": "Permission scopes. Enforced only on the Mobility and Carrier surfaces.",
+                              "items": {
+                                "description": "Permission scopes. Enforced only on the Mobility and Carrier surfaces.",
+                                "type": "string"
+                              },
+                              "type": "array"
+                            },
+                            "subscriberGroups": {
+                              "description": "Subscriber-group scope of an ISP key. Summarised, not enumerated.",
+                              "properties": {
+                                "wildcard": {
+                                  "description": "True when the scope is unrestricted rather than an enumerated set.",
+                                  "type": "boolean"
+                                },
+                                "count": {
+                                  "description": "Number of entries. Zero when Wildcard is true, or when nothing is scoped.",
+                                  "type": "integer"
+                                }
+                              },
+                              "type": "object",
+                              "x-properties-order": [
+                                "wildcard",
+                                "count"
+                              ]
+                            }
+                          },
+                          "type": "object",
+                          "x-properties-order": [
+                            "appScope",
+                            "hosts",
+                            "scope",
+                            "subscriberGroups"
+                          ]
+                        },
+                        "keyGrants": {
+                          "description": "Per-surface grants of a v2 key; absent for a v1 key.",
+                          "items": {
+                            "description": "Per-surface grants of a v2 key; absent for a v1 key.",
+                            "properties": {
+                              "surface": {
+                                "enum": [
+                                  "site-manager",
+                                  "connector",
+                                  "mobility",
+                                  "carrier"
+                                ],
+                                "type": "string"
+                              },
+                              "access": {
+                                "enum": [
+                                  "read",
+                                  "full"
+                                ],
+                                "type": "string"
+                              },
+                              "apps": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "hosts": {
+                                "description": "connector: console scope. Summarised, not enumerated.",
+                                "nullable": true,
+                                "properties": {
+                                  "wildcard": {
+                                    "description": "True when the scope is unrestricted rather than an enumerated set.",
+                                    "type": "boolean"
+                                  },
+                                  "count": {
+                                    "description": "Number of entries. Zero when Wildcard is true, or when nothing is scoped.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "wildcard",
+                                  "count"
+                                ]
+                              },
+                              "scope": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "subscriberGroups": {
+                                "description": "carrier: subscriber-group scope. Summarised, not enumerated.",
+                                "nullable": true,
+                                "properties": {
+                                  "wildcard": {
+                                    "description": "True when the scope is unrestricted rather than an enumerated set.",
+                                    "type": "boolean"
+                                  },
+                                  "count": {
+                                    "description": "Number of entries. Zero when Wildcard is true, or when nothing is scoped.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object",
+                                "x-properties-order": [
+                                  "wildcard",
+                                  "count"
+                                ]
+                              }
+                            },
+                            "type": "object",
+                            "x-properties-order": [
+                              "surface",
+                              "access",
+                              "apps",
+                              "hosts",
+                              "scope",
+                              "subscriberGroups"
+                            ]
+                          },
+                          "type": "array"
+                        },
+                        "reach": {
+                          "items": {
+                            "properties": {
+                              "surface": {
+                                "enum": [
+                                  "site-manager",
+                                  "connector",
+                                  "mobility",
+                                  "carrier"
+                                ],
+                                "type": "string"
+                              },
+                              "allowed": {
+                                "description": "Whether this credential can reach the surface for at least one operation.",
+                                "type": "boolean"
+                              },
+                              "reason": {
+                                "description": "Attributes a refusal to the grant that is missing. May be present alongside allowed=true. An empty value does not mean nothing is refused.",
+                                "type": "string"
+                              },
+                              "applications": {
+                                "description": "Connector applications this credential may proxy to.",
+                                "items": {
+                                  "description": "Connector applications this credential may proxy to.",
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "verbs": {
+                                "description": "Granted Carrier operation scopes.",
+                                "items": {
+                                  "description": "Granted Carrier operation scopes.",
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "writes": {
+                                "description": "Whether the read/write axis permits writes. Absent only when not established, i.e. the surface is not reached.",
+                                "nullable": true,
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object",
+                            "x-properties-order": [
+                              "surface",
+                              "allowed",
+                              "reason",
+                              "applications",
+                              "verbs",
+                              "writes"
+                            ]
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "x-properties-order": [
+                        "key",
+                        "principal",
+                        "grants",
+                        "keyGrants",
+                        "reach"
+                      ]
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "data",
+                    "httpStatusCode",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "200"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unauthorized": {
+                    "value": {
+                      "code": "unauthorized",
+                      "httpStatusCode": 401,
+                      "message": "unauthorized",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "401"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "rate limit": {
+                    "value": {
+                      "code": "rate_limit",
+                      "httpStatusCode": 429,
+                      "message": "rate limit exceeded, retry after 5.372786998s",
+                      "traceId": "a7dc15e0eb4527142d7823515b15f87d"
+                    }
+                  }
+                },
+                "schema": {
+                  "properties": {
+                    "code": {
+                      "description": "Error code from upstream"
+                    },
+                    "httpStatusCode": {
+                      "description": "HTTP status code",
+                      "type": "integer"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    },
+                    "traceId": {
+                      "description": "Request trace identifier",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "x-properties-order": [
+                    "code",
+                    "httpStatusCode",
+                    "message",
+                    "traceId"
+                  ]
+                }
+              }
+            },
+            "description": "429",
+            "headers": {
+              "Retry-After": {
+                "example": "5",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get API Key Access",
+        "x-position": 15
       }
     }
   },
@@ -4506,8 +8480,21 @@
   ],
   "tags": [
     {
+      "name": "Hosts & Sites",
+      "description": "The read-only inventory: the consoles (hosts) in the organization, the sites configured on them, and the devices adopted at those sites.\n\nThis is the starting point for most integrations — other endpoints address targets by the host and site IDs returned here. Devices can be filtered to a single host or listed across the organization."
+    },
+    {
+      "name": "ISP Metrics",
+      "description": "WAN performance and uptime measurements for the organization's internet connections, aggregated into 5-minute or 1-hour buckets.\n\nTwo shapes for the same data: a GET for a single metric type over a time range, and a POST query for pulling several sites or longer windows in one call. The POST is a read — it uses a request body only because the selection can be large. Results are paginated."
+    },
+    {
+      "name": "SD-WAN Configs",
+      "description": "Site-to-site connectivity between the organization's networks: SD-WAN hub & spoke topologies and S2S-VPN meshes.\n\nA configuration names the participating hosts, sites and networks, and is deployed as one unit. The `type` field selects the fabric (`sdwan-hbsp` or `s2s-vpn`) and is fixed once created. Deployment is asynchronous, so read the status endpoint for per-hub and per-spoke progress rather than inferring success from the write response."
+    },
+    {
       "name": "cloud-connector",
-      "x-displayName": "Connector"
+      "x-displayName": "Connector",
+      "description": "Forward a request through the cloud to a UniFi application running on a specific console, using that application's own API.\n\nOne passthrough route per HTTP method: the path after the console ID is sent on to the console unchanged, and the application's response is returned as-is. Use it to reach Network, Protect and the other per-console APIs without a direct connection to the site.\n\nAccess is granted per console and per application, and the same grant covers reads and writes — there is no read-only mode for this surface. Each console is rate-limited independently, requests must finish within 25 seconds, and response bodies are capped."
     }
   ]
 }

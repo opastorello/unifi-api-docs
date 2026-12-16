@@ -7,7 +7,7 @@ An **automatic, versioned** mirror of the official UniFi API documentation
 ([developer.ui.com](https://developer.ui.com)), ready for humans and AIs/LLMs (Markdown + OpenAPI).
 
 <!-- badges:start -->
-![files](https://img.shields.io/badge/files-165-blue) ![versions](https://img.shields.io/badge/versions-65_in_5_apps-orange) ![operations](https://img.shields.io/badge/operations-3409-blueviolet) ![updated](https://img.shields.io/badge/updated-2026--12--15-brightgreen)
+![files](https://img.shields.io/badge/files-167-blue) ![versions](https://img.shields.io/badge/versions-66_in_5_apps-orange) ![operations](https://img.shields.io/badge/operations-3489-blueviolet) ![updated](https://img.shields.io/badge/updated-2026--12--15-brightgreen)
 <!-- badges:end -->
 
 > ⚠️ **Unofficial** mirror, kept for reference and automation. The authoritative source is always [developer.ui.com](https://developer.ui.com).
@@ -66,13 +66,13 @@ The path after `/integration` is **identical** in both modes. **Site Manager** i
 | App | Latest | Categories | Operations | Paths | OpenAPI | Reference | Official docs |
 |---|---|---:|---:|---:|---|---|---|
 | **network** | `v11.1.61` | 13 | 79 | 47 | [json](network/v11.1.61/openapi.json) | [md](network/v11.1.61/reference.md) | [docs](https://developer.ui.com/network/v11.1.61) |
-| **protect** | `v7.4.118` | 23 | 83 | 61 | [json](protect/v7.4.118/openapi.json) | [md](protect/v7.4.118/reference.md) | [docs](https://developer.ui.com/protect/v7.4.118) |
-| **site-manager** | `v1.0.0` | 4 | 13 | 10 | [json](site-manager/v1.0.0/openapi.json) | [md](site-manager/v1.0.0/reference.md) | [docs](https://developer.ui.com/site-manager/v1.0.0) |
+| **protect** | `v7.4.119` | 23 | 83 | 61 | [json](protect/v7.4.119/openapi.json) | [md](protect/v7.4.119/reference.md) | [docs](https://developer.ui.com/protect/v7.4.119) |
+| **site-manager** | `v1.0.0` | 4 | 10 | 10 | [json](site-manager/v1.0.0/openapi.json) | [md](site-manager/v1.0.0/reference.md) | [docs](https://developer.ui.com/site-manager/v1.0.0) |
 | **mobility** | `v1.0.0` | 4 | 8 | 7 | [json](mobility/v1.0.0/openapi.json) | [md](mobility/v1.0.0/reference.md) | [docs](https://developer.ui.com/mobility/v1.0.0) |
 | **innerspace** | `v1.3.23` | 1 | 5 | 1 | [json](innerspace/v1.3.23/openapi.json) | [md](innerspace/v1.3.23/reference.md) | [docs](https://developer.ui.com/innerspace/v1.3.23) |
 
 <details>
-<summary><b>📜 Full version history - 65 versions</b></summary>
+<summary><b>📜 Full version history - 66 versions</b></summary>
 
 **network**
 
@@ -112,7 +112,8 @@ The path after `/integration` is **identical** in both modes. **Site Manager** i
 
 | Version | Categories | Operations | Paths | Updated | OpenAPI | Reference | Official docs |
 |---|---:|---:|---:|---|---|---|---|
-| `v7.4.118` ⭐ | 23 | 83 | 61 | 2026-12-15 | [json](protect/v7.4.118/openapi.json) | [md](protect/v7.4.118/reference.md) | [docs](https://developer.ui.com/protect/v7.4.118) |
+| `v7.4.119` ⭐ | 23 | 83 | 61 | 2026-12-15 | [json](protect/v7.4.119/openapi.json) | [md](protect/v7.4.119/reference.md) | [docs](https://developer.ui.com/protect/v7.4.119) |
+| `v7.4.118` | 23 | 83 | 61 | 2026-12-15 | [json](protect/v7.4.118/openapi.json) | [md](protect/v7.4.118/reference.md) | [docs](https://developer.ui.com/protect/v7.4.118) |
 | `v7.4.114` | 23 | 83 | 61 | 2026-12-15 | [json](protect/v7.4.114/openapi.json) | [md](protect/v7.4.114/reference.md) | [docs](https://developer.ui.com/protect/v7.4.114) |
 | `v7.4.112` | 23 | 83 | 61 | 2026-12-15 | [json](protect/v7.4.112/openapi.json) | [md](protect/v7.4.112/reference.md) | [docs](https://developer.ui.com/protect/v7.4.112) |
 | `v7.4.110` | 23 | 83 | 61 | 2026-12-15 | [json](protect/v7.4.110/openapi.json) | [md](protect/v7.4.110/reference.md) | [docs](https://developer.ui.com/protect/v7.4.110) |

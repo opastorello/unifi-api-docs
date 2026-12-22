@@ -1,7 +1,7 @@
 # UniFi Protect API - v6.1.65 - Referência
 
 > Espelho automático de [`developer.ui.com/protect/v6.1.65`](https://developer.ui.com/protect/v6.1.65).
-> OpenAPI `3.1.0` · 35 operações em 25 paths · atualizado na origem em `2026-12-20T20:10:08.647Z`.
+> OpenAPI `3.1.0` · 35 operações em 25 paths · atualizado na origem em `2026-12-22T02:30:53.279Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
 

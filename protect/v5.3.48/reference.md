@@ -1,7 +1,7 @@
 # UniFi Protect API - v5.3.48 - Referência
 
 > Espelho automático de [`developer.ui.com/protect/v5.3.48`](https://developer.ui.com/protect/v5.3.48).
-> OpenAPI `3.1.0` · 35 operações em 25 paths · atualizado na origem em `2026-12-24T03:56:18.532Z`.
+> OpenAPI `3.1.0` · 35 operações em 25 paths · atualizado na origem em `2026-12-24T09:31:06.455Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
 

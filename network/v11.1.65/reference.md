@@ -1,7 +1,7 @@
 # UniFi Network API - v11.1.65 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v11.1.65`](https://developer.ui.com/network/v11.1.65).
-> OpenAPI `3.1.0` · 79 operações em 47 paths · atualizado na origem em `2026-12-24T03:56:18.532Z`.
+> OpenAPI `3.1.0` · 79 operações em 47 paths · atualizado na origem em `2026-12-24T09:31:06.455Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
 
@@ -1123,7 +1123,7 @@ Supports configuration of security, band steering, multicast filtering, and capt
 
 `GET /v1/sites/{siteId}/wifi/broadcasts`  ·  operationId: `getWifiBroadcastPage`
 
-$3f
+$3d
 
 **Parâmetros**
 
@@ -1613,7 +1613,7 @@ curl -X GET "https://api.ui.com/v1/connector/consoles/$CONSOLE_ID/network/integr
 
 `DELETE /v1/sites/{siteId}/hotspot/guests`  ·  operationId: `unauthorizeGuests`
 
-$3e
+$3c
 
 **Parâmetros**
 
@@ -2832,7 +2832,7 @@ that enforce traffic filtering across devices and networks.
 
 `GET /v1/sites/{siteId}/acl-rules`  ·  operationId: `getAclRulePage`
 
-$3c
+$3a
 
 **Parâmetros**
 
@@ -3642,7 +3642,7 @@ Endpoints for managing DNS Policies within a site.
 
 `GET /v1/sites/{siteId}/dns/policies`  ·  operationId: `getDnsPolicyPage`
 
-$3d
+$3b
 
 **Parâmetros**
 

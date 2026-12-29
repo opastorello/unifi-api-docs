@@ -1,7 +1,7 @@
 # UniFi Network API - v10.0.162 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v10.0.162`](https://developer.ui.com/network/v10.0.162).
-> OpenAPI `3.1.0` · 50 operações em 32 paths · atualizado na origem em `2026-12-28T21:09:51.729Z`.
+> OpenAPI `3.1.0` · 50 operações em 32 paths · atualizado na origem em `2026-12-29T14:57:20.995Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
 
@@ -943,7 +943,27 @@ Supports configuration of security, band steering, multicast filtering, and capt
 
 `GET /v1/sites/{siteId}/wifi/broadcasts`  ·  operationId: `getWifiBroadcastPage`
 
-$3b
+Retrieve a paginated list of all Wifi Broadcasts on a site.
+
+<details>
+<summary>Filterable properties (click to expand)</summary>
+
+|Name|Type|Allowed functions|
+|-|-|-|
+|`type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`id`|`UUID`|`eq` `ne` `in` `notIn`|
+|`enabled`|`BOOLEAN`|`eq` `ne`|
+|`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`broadcastingFrequenciesGHz`|`SET(DECIMAL)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+|`network.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+|`network.networkId`|`UUID`|`eq` `ne` `in` `notIn`|
+|`securityConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`broadcastingDeviceFilter.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+|`broadcastingDeviceFilter.deviceIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`broadcastingDeviceFilter.deviceTagIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`hotspotConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+</details>
 
 **Parâmetros**
 
@@ -1837,7 +1857,37 @@ that enforce traffic filtering across devices and networks.
 
 `GET /v1/sites/{siteId}/acl-rules`  ·  operationId: `getAclRulePage`
 
-$3a
+Retrieve a paginated list of all ACL rules on a site.
+
+<details>
+<summary>Filterable properties (click to expand)</summary>
+
+|Name|Type|Allowed functions|
+|-|-|-|
+|`type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`id`|`UUID`|`eq` `ne` `in` `notIn`|
+|`enabled`|`BOOLEAN`|`eq` `ne`|
+|`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`description`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn` `like`|
+|`action`|`STRING`|`eq` `ne` `in` `notIn`|
+|`index`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`protocolsFilter`|`SET(STRING)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`networkId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`enforcingDeviceFilter.deviceIds`|`SET(UUID)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+|`sourceFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`sourceFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.portsFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`destinationFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`destinationFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.portsFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+</details>
 
 **Parâmetros**
 

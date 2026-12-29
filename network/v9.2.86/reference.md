@@ -1,9 +1,90 @@
 # UniFi Network API - v9.2.86 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v9.2.86`](https://developer.ui.com/network/v9.2.86).
-> OpenAPI `3.1.0` · 15 operações em 12 paths · atualizado na origem em `2026-12-28T21:09:51.729Z`.
+> OpenAPI `3.1.0` · 15 operações em 12 paths · atualizado na origem em `2026-12-29T14:57:20.995Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
+
+## Generic information
+
+## Notes on Filtering
+
+Some `GET` and `DELETE` endpoints support filtering using the `filter` query parameter.
+
+Filtering follows a URL-safe syntax that includes:
+
+- **Property expressions**, which use various filtering functions;
+- **Compound expressions**, which combine multiple property, compound, and "not" expressions using logical operators like `and` and `or`;
+- **"Not" expressions**, which negate property, compound, and "not" expressions.
+
+### Property Expression Syntax
+
+A property expression follows the format: `<property>.<function>(<arguments>)`. Argument values must be separated by commas.
+Examples:
+
+- `id.eq(123)` checks if `id` is equal to `123`;
+- `name.isNotNull()` checks if `name` is not null;
+- `createdAt.in(2025-01-01, 2025-01-05)` checks if `createdAt` is either `2025-01-01` or `2025-01-05`.
+
+### Compound Expression Syntax
+
+A compound expression follows the format: `<logical-operator>(<expressions>)`.
+Expressions must separated by commas. A compound expression must contain at least two expressions.
+Examples:
+
+- `and(name.isNull(), createdAt.gt(2025-01-01))` checks if `name` is null **and** `createdAt` is greater than `2025-01-01`;
+- `or(name.isNull(), expired.isNull(), expiresAt.isNull())` check is **any** of `name`, `expired`, or `expiresAt` is null.
+
+### "Not" Expression Syntax
+
+To negate an expression use the `not` function: `not(<expression>)`.
+Example:
+
+- `not(name.like('guest*'))` checks if `name` does **not**  start with `guest`.
+
+### Filterable Property Types
+
+The table below lists all supported property types.
+
+|Type|Examples|Syntax|
+|-|-|-|
+|`STRING`|`'Hello, ''World''!'`|Wrapped in single quotes. To escape a single quote, use another single quote.|
+|`NUMBER`|`123`, `123.321`|Starts with a digit and may include an optional decimal part, using a dot as the separator.|
+|`TIMESTAMP`|`2025-01-29`, `2025-01-29T12:39:11Z`|Follows the ISO 8601 date or date-time format.|
+|`BOOLEAN`|`true`, `false`|Either `true` or `false`.|
+|`UUID`|`550e8400-e29b-41d4-a716-446655440000`|A string representation without quotes, following the 8-4-4-4-12 format.|
+
+### Filtering Functions
+
+The table below lists all supported filtering functions.
+Not all functions support all property types, and the number of arguments may vary between functions.
+
+|Function|Arguments|Semantics|Supported property types|
+|-|-|-|-|
+|`isNull`|0|is null|all types|
+|`isNotNull`|0|is not null|all types|
+|`eq`|1|equals|all types|
+|`ne`|1|not equals|all types|
+|`gt`|1|greater than|`STRING`, `NUMBER`, `TIMESTAMP`, `UUID`|
+|`ge`|1|greater than or equals|`STRING`, `NUMBER`, `TIMESTAMP`, `UUID`|
+|`lt`|1|less than|`STRING`, `NUMBER`, `TIMESTAMP`, `UUID`|
+|`le`|1|less than or equals|`STRING`, `NUMBER`, `TIMESTAMP`, `UUID`|
+|`like`|1|matches pattern|`STRING`|
+|`in`|1 or more|one of|`STRING`, `NUMBER`, `TIMESTAMP`, `UUID`|
+|`notIn`|1 or more|not one of|`STRING`, `NUMBER`, `TIMESTAMP`, `UUID`|
+
+Certain functions may be disabled for specific properties at some endpoints due to technical or logical limitations.
+For example, mandatory fields do not support `isNull` or `isNotNull`.
+The documentation for each endpoint that supports filtering will have detailed information on filterable properties,
+their types, and the allowed functions.
+
+#### Pattern Matching (`like` Function)
+
+The `like` function allows matching string properties using simple patterns:
+
+- `.` matches any **single** character. Example: `type.like('type.')` matches `type1`, but not `type100`;
+- `*` matches **any number** of characters. Example: `name.like('guest*')` matches `guest1` and `guest100`;
+- `\` is used to escape `.` and `*`.
 
 ## Índice de endpoints
 

@@ -7,7 +7,7 @@ Espelho **automático e versionado** da documentação oficial da API UniFi
 ([developer.ui.com](https://developer.ui.com)), pronto para humanos e IAs/LLMs (Markdown + OpenAPI).
 
 <!-- badges:start -->
-![arquivos](https://img.shields.io/badge/arquivos-171-blue) ![versoes](https://img.shields.io/badge/versoes-68_em_5_apps-orange) ![operacoes](https://img.shields.io/badge/operacoes-3651-blueviolet) ![atualizado](https://img.shields.io/badge/atualizado-2026--12--28-brightgreen)
+![arquivos](https://img.shields.io/badge/arquivos-171-blue) ![versoes](https://img.shields.io/badge/versoes-68_em_5_apps-orange) ![operacoes](https://img.shields.io/badge/operacoes-3651-blueviolet) ![atualizado](https://img.shields.io/badge/atualizado-2026--12--29-brightgreen)
 <!-- badges:end -->
 
 > ⚠️ Espelho **não oficial**, mantido para consulta e automação. A fonte autoritativa é sempre [developer.ui.com](https://developer.ui.com).
@@ -80,35 +80,35 @@ O caminho após `/integration` é **idêntico** nos dois modos. O **Site Manager
 
 | Versão | Categorias | Operações | Paths | Modificado | OpenAPI | Referência | Doc oficial |
 |---|---:|---:|---:|---|---|---|---|
-| `v11.1.65` ⭐ | 13 | 79 | 47 | 2026-12-28 | [json](network/v11.1.65/openapi.json) | [md](network/v11.1.65/reference.md) | [origem](https://developer.ui.com/network/v11.1.65) |
-| `v11.1.61` | 13 | 79 | 47 | 2026-12-28 | [json](network/v11.1.61/openapi.json) | [md](network/v11.1.61/reference.md) | [origem](https://developer.ui.com/network/v11.1.61) |
-| `v11.0.104` | 13 | 73 | 44 | 2026-12-28 | [json](network/v11.0.104/openapi.json) | [md](network/v11.0.104/reference.md) | [origem](https://developer.ui.com/network/v11.0.104) |
-| `v11.0.103` | 13 | 73 | 44 | 2026-12-28 | [json](network/v11.0.103/openapi.json) | [md](network/v11.0.103/reference.md) | [origem](https://developer.ui.com/network/v11.0.103) |
-| `v11.0.99` | 13 | 73 | 44 | 2026-12-28 | [json](network/v11.0.99/openapi.json) | [md](network/v11.0.99/reference.md) | [origem](https://developer.ui.com/network/v11.0.99) |
-| `v11.0.97` | 13 | 73 | 44 | 2026-12-28 | [json](network/v11.0.97/openapi.json) | [md](network/v11.0.97/reference.md) | [origem](https://developer.ui.com/network/v11.0.97) |
-| `v10.6.109` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.6.109/openapi.json) | [md](network/v10.6.109/reference.md) | [origem](https://developer.ui.com/network/v10.6.109) |
-| `v10.6.106` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.6.106/openapi.json) | [md](network/v10.6.106/reference.md) | [origem](https://developer.ui.com/network/v10.6.106) |
-| `v10.6.102` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.6.102/openapi.json) | [md](network/v10.6.102/reference.md) | [origem](https://developer.ui.com/network/v10.6.102) |
-| `v10.6.101` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.6.101/openapi.json) | [md](network/v10.6.101/reference.md) | [origem](https://developer.ui.com/network/v10.6.101) |
-| `v10.5.67` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.5.67/openapi.json) | [md](network/v10.5.67/reference.md) | [origem](https://developer.ui.com/network/v10.5.67) |
-| `v10.4.57` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.4.57/openapi.json) | [md](network/v10.4.57/reference.md) | [origem](https://developer.ui.com/network/v10.4.57) |
-| `v10.3.58` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.3.58/openapi.json) | [md](network/v10.3.58/reference.md) | [origem](https://developer.ui.com/network/v10.3.58) |
-| `v10.3.55` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.3.55/openapi.json) | [md](network/v10.3.55/reference.md) | [origem](https://developer.ui.com/network/v10.3.55) |
-| `v10.2.105` | 13 | 73 | 44 | 2026-12-28 | [json](network/v10.2.105/openapi.json) | [md](network/v10.2.105/reference.md) | [origem](https://developer.ui.com/network/v10.2.105) |
-| `v10.1.89` | 12 | 67 | 38 | 2026-12-28 | [json](network/v10.1.89/openapi.json) | [md](network/v10.1.89/reference.md) | [origem](https://developer.ui.com/network/v10.1.89) |
-| `v10.1.85` | 12 | 67 | 38 | 2026-12-28 | [json](network/v10.1.85/openapi.json) | [md](network/v10.1.85/reference.md) | [origem](https://developer.ui.com/network/v10.1.85) |
-| `v10.1.84` | 12 | 67 | 38 | 2026-12-28 | [json](network/v10.1.84/openapi.json) | [md](network/v10.1.84/reference.md) | [origem](https://developer.ui.com/network/v10.1.84) |
-| `v10.0.162` | 11 | 50 | 32 | 2026-12-28 | [json](network/v10.0.162/openapi.json) | [md](network/v10.0.162/reference.md) | [origem](https://developer.ui.com/network/v10.0.162) |
-| `v10.0.160` | 11 | 50 | 32 | 2026-12-28 | [json](network/v10.0.160/openapi.json) | [md](network/v10.0.160/reference.md) | [origem](https://developer.ui.com/network/v10.0.160) |
+| `v11.1.65` ⭐ | 13 | 79 | 47 | 2026-12-29 | [json](network/v11.1.65/openapi.json) | [md](network/v11.1.65/reference.md) | [origem](https://developer.ui.com/network/v11.1.65) |
+| `v11.1.61` | 13 | 79 | 47 | 2026-12-29 | [json](network/v11.1.61/openapi.json) | [md](network/v11.1.61/reference.md) | [origem](https://developer.ui.com/network/v11.1.61) |
+| `v11.0.104` | 13 | 73 | 44 | 2026-12-29 | [json](network/v11.0.104/openapi.json) | [md](network/v11.0.104/reference.md) | [origem](https://developer.ui.com/network/v11.0.104) |
+| `v11.0.103` | 13 | 73 | 44 | 2026-12-29 | [json](network/v11.0.103/openapi.json) | [md](network/v11.0.103/reference.md) | [origem](https://developer.ui.com/network/v11.0.103) |
+| `v11.0.99` | 13 | 73 | 44 | 2026-12-29 | [json](network/v11.0.99/openapi.json) | [md](network/v11.0.99/reference.md) | [origem](https://developer.ui.com/network/v11.0.99) |
+| `v11.0.97` | 13 | 73 | 44 | 2026-12-29 | [json](network/v11.0.97/openapi.json) | [md](network/v11.0.97/reference.md) | [origem](https://developer.ui.com/network/v11.0.97) |
+| `v10.6.109` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.6.109/openapi.json) | [md](network/v10.6.109/reference.md) | [origem](https://developer.ui.com/network/v10.6.109) |
+| `v10.6.106` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.6.106/openapi.json) | [md](network/v10.6.106/reference.md) | [origem](https://developer.ui.com/network/v10.6.106) |
+| `v10.6.102` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.6.102/openapi.json) | [md](network/v10.6.102/reference.md) | [origem](https://developer.ui.com/network/v10.6.102) |
+| `v10.6.101` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.6.101/openapi.json) | [md](network/v10.6.101/reference.md) | [origem](https://developer.ui.com/network/v10.6.101) |
+| `v10.5.67` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.5.67/openapi.json) | [md](network/v10.5.67/reference.md) | [origem](https://developer.ui.com/network/v10.5.67) |
+| `v10.4.57` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.4.57/openapi.json) | [md](network/v10.4.57/reference.md) | [origem](https://developer.ui.com/network/v10.4.57) |
+| `v10.3.58` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.3.58/openapi.json) | [md](network/v10.3.58/reference.md) | [origem](https://developer.ui.com/network/v10.3.58) |
+| `v10.3.55` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.3.55/openapi.json) | [md](network/v10.3.55/reference.md) | [origem](https://developer.ui.com/network/v10.3.55) |
+| `v10.2.105` | 13 | 73 | 44 | 2026-12-29 | [json](network/v10.2.105/openapi.json) | [md](network/v10.2.105/reference.md) | [origem](https://developer.ui.com/network/v10.2.105) |
+| `v10.1.89` | 12 | 67 | 38 | 2026-12-29 | [json](network/v10.1.89/openapi.json) | [md](network/v10.1.89/reference.md) | [origem](https://developer.ui.com/network/v10.1.89) |
+| `v10.1.85` | 12 | 67 | 38 | 2026-12-29 | [json](network/v10.1.85/openapi.json) | [md](network/v10.1.85/reference.md) | [origem](https://developer.ui.com/network/v10.1.85) |
+| `v10.1.84` | 12 | 67 | 38 | 2026-12-29 | [json](network/v10.1.84/openapi.json) | [md](network/v10.1.84/reference.md) | [origem](https://developer.ui.com/network/v10.1.84) |
+| `v10.0.162` | 11 | 50 | 32 | 2026-12-29 | [json](network/v10.0.162/openapi.json) | [md](network/v10.0.162/reference.md) | [origem](https://developer.ui.com/network/v10.0.162) |
+| `v10.0.160` | 11 | 50 | 32 | 2026-12-29 | [json](network/v10.0.160/openapi.json) | [md](network/v10.0.160/reference.md) | [origem](https://developer.ui.com/network/v10.0.160) |
 | `v9.5.21` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.5.21/openapi.json) | [md](network/v9.5.21/reference.md) | [origem](https://developer.ui.com/network/v9.5.21) |
 | `v9.4.19` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.4.19/openapi.json) | [md](network/v9.4.19/reference.md) | [origem](https://developer.ui.com/network/v9.4.19) |
-| `v9.4.17` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.4.17/openapi.json) | [md](network/v9.4.17/reference.md) | [origem](https://developer.ui.com/network/v9.4.17) |
+| `v9.4.17` | 5 | 15 | 12 | 2026-12-29 | [json](network/v9.4.17/openapi.json) | [md](network/v9.4.17/reference.md) | [origem](https://developer.ui.com/network/v9.4.17) |
 | `v9.3.45` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.3.45/openapi.json) | [md](network/v9.3.45/reference.md) | [origem](https://developer.ui.com/network/v9.3.45) |
 | `v9.3.43` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.3.43/openapi.json) | [md](network/v9.3.43/reference.md) | [origem](https://developer.ui.com/network/v9.3.43) |
-| `v9.2.87` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.2.87/openapi.json) | [md](network/v9.2.87/reference.md) | [origem](https://developer.ui.com/network/v9.2.87) |
-| `v9.2.86` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.2.86/openapi.json) | [md](network/v9.2.86/reference.md) | [origem](https://developer.ui.com/network/v9.2.86) |
-| `v9.1.120` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.1.120/openapi.json) | [md](network/v9.1.120/reference.md) | [origem](https://developer.ui.com/network/v9.1.120) |
-| `v9.1.119` | 5 | 15 | 12 | 2026-12-28 | [json](network/v9.1.119/openapi.json) | [md](network/v9.1.119/reference.md) | [origem](https://developer.ui.com/network/v9.1.119) |
+| `v9.2.87` | 5 | 15 | 12 | 2026-12-29 | [json](network/v9.2.87/openapi.json) | [md](network/v9.2.87/reference.md) | [origem](https://developer.ui.com/network/v9.2.87) |
+| `v9.2.86` | 5 | 15 | 12 | 2026-12-29 | [json](network/v9.2.86/openapi.json) | [md](network/v9.2.86/reference.md) | [origem](https://developer.ui.com/network/v9.2.86) |
+| `v9.1.120` | 5 | 15 | 12 | 2026-12-29 | [json](network/v9.1.120/openapi.json) | [md](network/v9.1.120/reference.md) | [origem](https://developer.ui.com/network/v9.1.120) |
+| `v9.1.119` | 5 | 15 | 12 | 2026-12-29 | [json](network/v9.1.119/openapi.json) | [md](network/v9.1.119/reference.md) | [origem](https://developer.ui.com/network/v9.1.119) |
 | `v9.0.120` | 4 | 7 | 7 | 2026-12-28 | [json](network/v9.0.120/openapi.json) | [md](network/v9.0.120/reference.md) | [origem](https://developer.ui.com/network/v9.0.120) |
 
 **protect**

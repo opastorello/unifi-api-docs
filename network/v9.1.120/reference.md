@@ -1,9 +1,77 @@
 # UniFi Network API - v9.1.120 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v9.1.120`](https://developer.ui.com/network/v9.1.120).
-> OpenAPI `3.1.0` · 15 operações em 12 paths · atualizado na origem em `2026-12-28T21:09:51.729Z`.
+> OpenAPI `3.1.0` · 15 operações em 12 paths · atualizado na origem em `2026-12-29T14:57:20.995Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
+
+## Generic information
+
+## Filtering
+
+Some `GET` and `DELETE` endpoints support filtering via request parameter `filter`.
+
+Filtering uses a URL-safe syntax, which includes:
+
+- **Property expressions** using various filtering functions;
+- **Compound expressions**, which combines multiple property, compound and "not" expressions using logical operators like `and` and `or`;
+- **"Not" expressions**, which negate property, compound and "not" expressions.
+
+Property expression syntax is `<property>.<function>(<arguments>)`. Argument values must be separated by comma.
+Examples:
+
+- `id.eq(123)` checks if `id` is equal to `123`;
+- `name.isNotNull()` checks if `name` is null;
+- `createdAt.in(2025-01-01, 2025-01-05)` checks if `createdAt` is one of `2025-01-01` or `2025-01-05`
+
+Compound expression syntax is `<logical-operator>(<expressions>)`.
+Expressions must separated by comma. There must be at least two expressions inside a compound expression.
+Examples:
+
+- `and(name.isNull(), createdAt.gt(2025-01-01))` checks if `name` is null **and** `createdAt` is greater than `2025-01-01`;
+- `or(name.isNull(), expired.isNull(), expiresAt.isNull())` check is either of `name`, `expired` or `expiresAt` is null.
+
+"Not" expression syntax is `not(<expression>)`.
+Example:
+
+- `not(name.like('guest*'))`
+
+Filterable property type can be one of `STRING`, `NUMBER`, `TIMESTAMP`, `BOOLEAN` and `UUID`.
+Each type has a distinct literal syntax, which should be used in filter expressions:
+
+- `STRING` literal must be wrapped in single-quotes. Single-quote must be escaped with another single-quote. For example: `'Hello, ''World''!'`;
+- `NUMBER` literal must start with a digit. Numbers may have optional decimal part, using dot as separator. For example: `123.321`;
+- `TIMESTAMP` literal must be ISO 8601 date or date-time, using standard separators. For example: `2025-01-29`, `2025-01-29T12:39:11Z`;
+- `BOOLEAN` literal is either `true` or `false`;
+- `UUID` literal is a string UUID representation (without any quotes), using the 8-4-4-4-12 format. For example: `550e8400-e29b-41d4-a716-446655440000`.
+
+Below is the table of all supported property filtering functions. Not all property types support all functions.
+Different functions have different number of arguments. Argument type required for a particular function reference
+in the filter expression is determined by the property type.
+
+|Function|Arguments|Semantics|Supported property types|
+|-|-|-|-|
+|`isNull`|0|is null|all types|
+|`isNotNull`|0|is not null|all types|
+|`eq`|1|equals|all types|
+|`ne`|1|not equals|all types|
+|`gt`|1|greater than|`STRING` `NUMBER` `TIMESTAMP` `UUID`|
+|`ge`|1|greater than or equals|`STRING` `NUMBER` `TIMESTAMP` `UUID`|
+|`lt`|1|less than|`STRING` `NUMBER` `TIMESTAMP` `UUID`|
+|`le`|1|less than or equals|`STRING` `NUMBER` `TIMESTAMP` `UUID`|
+|`like`|1|matches pattern*|`STRING`|
+|`in`|1 or more|one of|`STRING` `NUMBER` `TIMESTAMP` `UUID`|
+|`notIn`|1 or more|not one of|`STRING` `NUMBER` `TIMESTAMP` `UUID`|
+
+*`like` allows matching string properties against simple patterns, which comply to the following rules:
+
+- `.` matches to any 1 character. For example: `type.like('type.')` will match `type1`, but will not match `type100`;
+- `*` matches to any number of any characters. For example: `name.like('guest*')` will match both `guest1` and `guest100`;
+- `\` can be used to escape `.` and `*`.
+
+Endpoints may have certain functions disabled for some properties due to technical or logical limitations.
+For example, mandatory fields will not support `isNull` and `isNotNull`. Each endpoint supporting filtering will
+have a detailed documentation of filterable properties, their types and allowed functions.
 
 ## Índice de endpoints
 

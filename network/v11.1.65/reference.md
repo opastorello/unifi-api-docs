@@ -1,9 +1,172 @@
 # UniFi Network API - v11.1.65 - Referência
 
 > Espelho automático de [`developer.ui.com/network/v11.1.65`](https://developer.ui.com/network/v11.1.65).
-> OpenAPI `3.1.0` · 79 operações em 47 paths · atualizado na origem em `2026-12-28T21:09:51.729Z`.
+> OpenAPI `3.1.0` · 79 operações em 47 paths · atualizado na origem em `2026-12-29T14:57:20.995Z`.
 
 **OpenAPI completo (fonte da verdade):** [`openapi.json`](./openapi.json)
+
+## Hotspot Webhooks & External Authorization
+
+Describes the calls the Hotspot makes to your own system: webhooks that report guest sign-ins, the end of a
+guest's access and personal WiFi passwords, and External Authorization, which asks your system whether a guest
+may go online.
+
+All calls are `POST` requests with a JSON body, sent from the console to the HTTPS URL set on the Hotspot page.
+
+### Headers
+
+- `Content-Type`: `application/json; charset=UTF-8`
+- `User-Agent`: `UniFi-Network-Webhook`
+- `X-UniFi-Event`: the event name, same as `event` in the body
+- `X-UniFi-Signature`: `t=<unix seconds>,v1=<hex HMAC-SHA256>`, sent when signing is on
+
+### Verifying the Signature
+
+Compute `HMAC-SHA256(secret, "<t>.<raw request body>")`, hex-encode it and compare it with `v1` in constant time.
+Reject requests whose `t` is more than a few minutes old. The `whsec_…` secret is shown on the Hotspot page.
+Webhook signing is optional, but personal WiFi passwords and voucher codes are only sent while it is on.
+External Authorization is always signed.
+
+### Common Fields
+
+- `event`, `site_id`, `sent_at` (unix seconds)
+- `guest.mac`
+- `guest.email`, `guest.first_name`, `guest.last_name`, `guest.room_number`, `guest.marketing_opt_in`:
+  only when the portal collected them
+- `guest.custom_fields`: the External Authorization custom fields the guest filled in, by field id, for
+  example `{"student_id": "S1234567"}`; left out when there are none
+
+Fields without a value are left out.
+
+### Webhooks
+
+Reply with any `2xx` status within 10 seconds; the body is ignored. Check `event` (or `X-UniFi-Event`): new
+event types may be added to the same URL, so reply `2xx` to events you don't handle.
+Guest data webhooks are retried after 5 seconds, 30 seconds, 2 minutes and 10 minutes when your host
+can't be resolved or reached, does not reply within 10 seconds, or answers with HTTP `429` or `5xx`. A
+retry sends the same body byte for byte, so drop a repeat only when the whole body matches one already
+received: `event`, `guest.mac` and `sent_at` alone are not unique, because two authorizations of one
+device can be reported in the same second. Because of retries, events can arrive out of order, up to
+about 13 minutes late: `sent_at` is set when the event happens and stays the same on every retry, so for
+each guest keep the event with the newest `sent_at`, not the one that arrived last (the signature's `t`
+is new on every attempt). Retries wait in memory and are dropped when UniFi Network restarts.
+
+#### `guest.signed_in`
+
+Sent when a guest signs in on the portal. For a voucher sign-in, `voucher_name` is the voucher's name, when it
+has one, and `voucher_code` its code, sent only while signing is on.
+
+```json
+{
+  "event": "guest.signed_in",
+  "site_id": "59fe2095-8b3b-4886-a7b9-dd71f78517ef",
+  "guest": { "mac": "ba:42:8b:0d:f4:9c", "email": "guest@example.com" },
+  "access_point_mac": "84:78:48:1a:8e:53",
+  "ssid": "Hotel Guest",
+  "authorized_by": "voucher",
+  "authorized_at": 1793197902,
+  "expires_at": 1793226702,
+  "voucher_code": "4627193850",
+  "voucher_name": "Room 412",
+  "sent_at": 1793197902
+}
+```
+
+#### `guest.access_ended`
+
+Sent when a guest's access ends, normally once, also for access given by an admin or through the API.
+`reason` is `expired` when the time ran out, `data_limit_reached` when the guest used up the data limit, or
+`unauthorized` when an admin or an API call ended it; `ended_at` is when it ended. The console notices `expired`
+when it next sees the guest's device on the guest WiFi within a day of the end, so it can come late, and not at
+all for a device that left or moved to its personal WiFi network; `expires_at` in `guest.signed_in` tells when
+access is due to end. No event is sent when a RADIUS Disconnect ends the access, or when the Integration API
+authorizes a client that is already authorized and so replaces its access.
+
+```json
+{
+  "event": "guest.access_ended",
+  "site_id": "59fe2095-8b3b-4886-a7b9-dd71f78517ef",
+  "guest": { "mac": "ba:42:8b:0d:f4:9c", "email": "guest@example.com" },
+  "reason": "data_limit_reached",
+  "authorized_by": "voucher",
+  "authorized_at": 1793197902,
+  "ended_at": 1793215110,
+  "sent_at": 1793215112
+}
+```
+
+#### `personal_wifi_password.created`
+
+Sent when a guest gets their own WiFi password, also when it replaces the guest's earlier one
+(`previous_password_replaced` is then `true`). Uses the same URL and secret as the guest data webhook; turning
+it on needs signing, and the password is only sent in a signed request. When the guest chose the password
+themselves, `chosen_by_guest` is `true` and the password is left out.
+
+```json
+{
+  "event": "personal_wifi_password.created",
+  "site_id": "59fe2095-8b3b-4886-a7b9-dd71f78517ef",
+  "guest": { "mac": "ba:42:8b:0d:f4:9c", "email": "guest@example.com" },
+  "ssid": "Hotel Residents",
+  "password": "smart-despair-already-9192",
+  "chosen_by_guest": false,
+  "previous_password_replaced": false,
+  "expires_at": 1793226702,
+  "sent_at": 1793197902
+}
+```
+
+#### `test`
+
+Sent by the Test button: `event`, `site_id` and `sent_at` only.
+
+### External Authorization
+
+The guest fills in the portal form, the console sends `guest.verify` to your URL and waits for your answer.
+When you approve, the console authorizes the guest itself; no other API call is needed.
+
+```json
+{
+  "event": "guest.verify",
+  "site_id": "59fe2095-8b3b-4886-a7b9-dd71f78517ef",
+  "guest": {
+    "mac": "7e:a9:85:8b:ca:5b",
+    "email": "guest@example.com",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "room_number": "101",
+    "custom_fields": {"student_id": "S1234567"},
+    "marketing_opt_in": true
+  },
+  "access_point_mac": "94:2a:6f:42:e8:d3",
+  "ssid": "Hotel Guest",
+  "sent_at": 1793276267
+}
+```
+
+Reply with a `2xx` status and a JSON body of at most 4 KB:
+
+- `{"approved": true}`: the guest goes online for the Hotspot's usual duration;
+- `{"approved": true, "expires_at": 1793300000}`: the guest goes online until that time (unix seconds, at most
+  1,000,000 minutes ahead, the longest a voucher can last);
+- `{"approved": false}`: the portal tells the guest their details could not be verified.
+
+An approval can also set the guest's own limits, like a voucher:
+
+- `rate_limit_up_kbps`, `rate_limit_down_kbps`: upload and download speed, 2 to 100000 kbps;
+- `data_limit_mb`: data the guest may use, 1 to 1048576 MB.
+
+When any of them is set, it replaces the WiFi's speed limits for this guest, and one left out means no limit.
+For example `{"approved": true, "rate_limit_down_kbps": 10000, "data_limit_mb": 500}`.
+
+With Personal WiFi Password on, `personal_wifi_vlan` (1 to 4094) puts the guest's personal password on that VLAN,
+for example `{"approved": true, "personal_wifi_vlan": 20}`. It must be the VLAN of the personal WiFi's own network
+or of a network on its private pre-shared key list, since only those reach the access points; any other VLAN
+gives the guest the usual personal WiFi network.
+
+Any other answer, including a limit, VLAN or `expires_at` outside these ranges, is treated as a rejection.
+Without an answer within the configured timeout (60 seconds by default),
+or on a non-`2xx` status, the guest is not let online. A guest device can try at most 5 times in 10 minutes.
 
 ## Índice de endpoints
 
@@ -1123,7 +1286,27 @@ Supports configuration of security, band steering, multicast filtering, and capt
 
 `GET /v1/sites/{siteId}/wifi/broadcasts`  ·  operationId: `getWifiBroadcastPage`
 
-$3f
+Retrieve a paginated list of all Wifi Broadcasts on a site.
+
+<details>
+<summary>Filterable properties (click to expand)</summary>
+
+|Name|Type|Allowed functions|
+|-|-|-|
+|`type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`id`|`UUID`|`eq` `ne` `in` `notIn`|
+|`enabled`|`BOOLEAN`|`eq` `ne`|
+|`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`broadcastingFrequenciesGHz`|`SET(DECIMAL)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+|`network.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+|`network.networkId`|`UUID`|`eq` `ne` `in` `notIn`|
+|`securityConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`broadcastingDeviceFilter.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+|`broadcastingDeviceFilter.deviceIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`broadcastingDeviceFilter.deviceTagIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`hotspotConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+</details>
 
 **Parâmetros**
 
@@ -1613,7 +1796,30 @@ curl -X GET "https://api.ui.com/v1/connector/consoles/$CONSOLE_ID/network/integr
 
 `DELETE /v1/sites/{siteId}/hotspot/guests`  ·  operationId: `unauthorizeGuests`
 
-$3e
+End network access for every guest device that matches the filter, for example all guests
+in a room (`guestDetails.roomNumber.eq('101')`) or of a voucher
+(`authorization.voucherId.eq(<voucher ID>)`).
+A MAC address is matched in lowercase with colons: `macAddress.eq('aa:bb:cc:dd:ee:ff')`.
+
+Each call ends up to 500 devices and returns how many it ended in
+`unauthorizedGuestDeviceCount`. Repeat the call until it returns 0. A failed call is safe to
+repeat.
+
+To end the guests of a voucher, call this before deleting the voucher: once the voucher is
+deleted, its guests no longer match `voucherId`.
+
+<details>
+<summary>Filterable properties (click to expand)</summary>
+
+|Name|Type|Allowed functions|
+|-|-|-|
+|`id`|`UUID`|`eq` `ne` `in` `notIn`|
+|`macAddress`|`STRING`|`eq` `ne` `in` `notIn`|
+|`authorization.authorizedAt`|`TIMESTAMP`|`eq` `ne` `gt` `ge` `lt` `le`|
+|`authorization.expiresAt`|`TIMESTAMP`|`eq` `ne` `gt` `ge` `lt` `le`|
+|`authorization.voucherId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`guestDetails.roomNumber`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+</details>
 
 **Parâmetros**
 
@@ -2832,7 +3038,37 @@ that enforce traffic filtering across devices and networks.
 
 `GET /v1/sites/{siteId}/acl-rules`  ·  operationId: `getAclRulePage`
 
-$3c
+Retrieve a paginated list of all ACL rules on a site.
+
+<details>
+<summary>Filterable properties (click to expand)</summary>
+
+|Name|Type|Allowed functions|
+|-|-|-|
+|`type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`id`|`UUID`|`eq` `ne` `in` `notIn`|
+|`enabled`|`BOOLEAN`|`eq` `ne`|
+|`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`description`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn` `like`|
+|`action`|`STRING`|`eq` `ne` `in` `notIn`|
+|`index`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`protocolFilter`|`SET(STRING)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`networkId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`enforcingDeviceFilter.deviceIds`|`SET(UUID)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+|`sourceFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`sourceFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`sourceFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`destinationFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+|`destinationFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+|`destinationFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+</details>
 
 **Parâmetros**
 
@@ -3642,7 +3878,31 @@ Endpoints for managing DNS Policies within a site.
 
 `GET /v1/sites/{siteId}/dns/policies`  ·  operationId: `getDnsPolicyPage`
 
-$3d
+Retrieve a paginated list of all DNS policies on a site.
+
+<details>
+<summary>Filterable properties (click to expand)</summary>
+
+|Name|Type|Allowed functions|
+|-|-|-|
+|`type`|`STRING`|`eq` `ne` `in` `notIn`|
+|`id`|`UUID`|`eq` `ne` `in` `notIn`|
+|`enabled`|`BOOLEAN`|`eq` `ne`|
+|`domain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`ipv4Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`ipv6Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`targetDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`mailServerDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`text`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`serverDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`ipAddress`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+|`ttlSeconds`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`priority`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`service`|`STRING`|`eq` `ne` `in` `notIn`|
+|`protocol`|`STRING`|`eq` `ne` `in` `notIn`|
+|`port`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+|`weight`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+</details>
 
 **Parâmetros**
 

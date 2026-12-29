@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write   # disparar o deploy do Pages
 
     steps:
       - name: Checkout
@@ -32,7 +33,9 @@ jobs:
       - name: Validar integridade (JSON, catalogo, links)
         run: python validate.py
 
-      - name: Commit e push se houver mudancas
+      - name: Commit, push e deploy do site se houver mudancas
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -44,4 +47,6 @@ jobs:
             DATEBRT=$(TZ='America/Sao_Paulo' date '+%Y-%m-%d %H:%M BRT')
             git commit -m "docs: atualizacao automatica ($COUNT arquivos) -- $DATEBRT"
             git push
+            # push feito com o GITHUB_TOKEN nao dispara o pages.yml sozinho
+            gh workflow run pages.yml --ref main
           fi

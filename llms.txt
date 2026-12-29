@@ -43,8 +43,9 @@ Modos de acesso: **Local** (`https://<console>/proxy/<app>/integration/...`, hea
 - [network v9.1.119](https://developer.ui.com/network/v9.1.119): 15 operações - OpenAPI `network/v9.1.119/openapi.json` · referência `network/v9.1.119/reference.md`
 - [network v9.0.120](https://developer.ui.com/network/v9.0.120): 7 operações - OpenAPI `network/v9.0.120/openapi.json` · referência `network/v9.0.120/reference.md`
 
-## protect (mais recente: v7.4.119)
-- [protect v7.4.119 (latest)](https://developer.ui.com/protect/v7.4.119): 83 operações - OpenAPI `protect/v7.4.119/openapi.json` · referência `protect/v7.4.119/reference.md`
+## protect (mais recente: v7.4.120)
+- [protect v7.4.120 (latest)](https://developer.ui.com/protect/v7.4.120): 83 operações - OpenAPI `protect/v7.4.120/openapi.json` · referência `protect/v7.4.120/reference.md`
+- [protect v7.4.119](https://developer.ui.com/protect/v7.4.119): 83 operações - OpenAPI `protect/v7.4.119/openapi.json` · referência `protect/v7.4.119/reference.md`
 - [protect v7.4.118](https://developer.ui.com/protect/v7.4.118): 83 operações - OpenAPI `protect/v7.4.118/openapi.json` · referência `protect/v7.4.118/reference.md`
 - [protect v7.4.114](https://developer.ui.com/protect/v7.4.114): 83 operações - OpenAPI `protect/v7.4.114/openapi.json` · referência `protect/v7.4.114/reference.md`
 - [protect v7.4.112](https://developer.ui.com/protect/v7.4.112): 83 operações - OpenAPI `protect/v7.4.112/openapi.json` · referência `protect/v7.4.112/reference.md`

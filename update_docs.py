@@ -114,6 +114,38 @@ def _balanced(t, start):
     return None
 
 
+def rsc_texts(payload):
+    """Textos longos do RSC ({id: texto}): linhas `<id>:T<tamanho hex em bytes>,<texto>`."""
+    raw = payload.encode("utf-8")
+    texts = {}
+    i = 0
+    while True:
+        colon = raw.find(b":", i)
+        if colon < 0:
+            return texts
+        if raw[colon + 1:colon + 2] == b"T":
+            comma = raw.find(b",", colon)
+            end = comma + 1 + int(raw[colon + 2:comma], 16)
+            texts[raw[i:colon].decode()] = raw[comma + 1:end].decode("utf-8", "replace")
+            i = end
+        else:
+            newline = raw.find(b"\n", colon)
+            if newline < 0:
+                return texts
+            i = newline + 1
+
+
+def resolve_texts(node, texts):
+    """Troca as referencias "$<id>" pelo texto. O id muda a cada build do site de origem."""
+    if isinstance(node, dict):
+        return {k: resolve_texts(v, texts) for k, v in node.items()}
+    if isinstance(node, list):
+        return [resolve_texts(v, texts) for v in node]
+    if isinstance(node, str) and node.startswith("$"):
+        return texts.get(node[1:], node)
+    return node
+
+
 def extract_spec(pages):
     """Tenta extrair o fullSpec do RSC das páginas até conseguir."""
     # endpoints costumam estar à frente; tenta gettingstarted primeiro (rápido) e depois outras
@@ -131,7 +163,7 @@ def extract_spec(pages):
         if not obj:
             continue
         try:
-            return json.loads(obj)
+            return resolve_texts(json.loads(obj), rsc_texts(t))
         except Exception:
             continue
     return None
@@ -394,20 +426,35 @@ def write_if_changed(relpath, content, dry):
 
 # ── Por versão ──────────────────────────────────────────────────────────────────
 
-def process_version(app, version, node, dry):
+def previous_lastmods():
+    """{(app, versao): lastmod} do catalog.json ja publicado."""
+    path = os.path.join(BASE_DIR, "catalog.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        apps = json.load(f).get("apps", {})
+    return {(a, v["version"]): v["lastmod"] for a, d in apps.items() for v in d["versions"]}
+
+
+def process_version(app, version, node, dry, previous):
     spec = extract_spec(node["pages"])
     if not spec:
         return {"app": app, "version": version, "error": "sem fullSpec"}
     info = spec.get("info", {})
     spec_json = json.dumps(spec, indent=2, ensure_ascii=False)
     s1 = write_if_changed(f"{app}/{version}/openapi.json", spec_json, dry)
-    ref, n_ops, tags, n_categories = build_reference(app, version, spec, node["lastmod"])
+    # o lastmod do sitemap e a hora do build do site (igual em todas as paginas e novo todo
+    # dia), entao so vale quando o OpenAPI mudou; senao mantem o que ja estava publicado
+    lastmod = node["lastmod"]
+    if s1 == "UNCHANGED":
+        lastmod = previous.get((app, version)) or lastmod
+    ref, n_ops, tags, n_categories = build_reference(app, version, spec, lastmod)
     s2 = write_if_changed(f"{app}/{version}/reference.md", ref, dry)
     return {
         "app": app, "version": version, "title": info.get("title", ""),
         "spec_version": info.get("version", version), "openapi": spec.get("openapi", ""),
         "paths": len(spec.get("paths", {})), "operations": n_ops, "categories": n_categories,
-        "tags": [t for t in tags], "lastmod": node["lastmod"],
+        "tags": [t for t in tags], "lastmod": lastmod,
         "status": {"openapi.json": s1, "reference.md": s2},
     }
 
@@ -504,8 +551,9 @@ def main():
           ", ".join(sorted({a for a, _, _ in jobs})))
 
     results = []
+    previous = previous_lastmods()
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(process_version, a, v, n, args.dry_run): (a, v) for a, v, n in jobs}
+        futs = {ex.submit(process_version, a, v, n, args.dry_run, previous): (a, v) for a, v, n in jobs}
         for fut in as_completed(futs):
             a, v = futs[fut]
             try:

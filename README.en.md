@@ -7,7 +7,7 @@ An **automatic, versioned** mirror of the official UniFi API documentation
 ([developer.ui.com](https://developer.ui.com)), ready for humans and AIs/LLMs (Markdown + OpenAPI).
 
 <!-- badges:start -->
-![files](https://img.shields.io/badge/files-171-blue) ![versions](https://img.shields.io/badge/versions-68_in_5_apps-orange) ![operations](https://img.shields.io/badge/operations-3651-blueviolet) ![updated](https://img.shields.io/badge/updated-2026--12--29-brightgreen)
+![files](https://img.shields.io/badge/files-173-blue) ![versions](https://img.shields.io/badge/versions-69_in_5_apps-orange) ![operations](https://img.shields.io/badge/operations-3730-blueviolet) ![updated](https://img.shields.io/badge/updated-2026--12--31-brightgreen)
 <!-- badges:end -->
 
 > ⚠️ **Unofficial** mirror, kept for reference and automation. The authoritative source is always [developer.ui.com](https://developer.ui.com).
@@ -65,20 +65,21 @@ The path after `/integration` is **identical** in both modes. **Site Manager** i
 <!-- catalog:start -->
 | App | Latest | Categories | Operations | Paths | OpenAPI | Reference | Official docs |
 |---|---|---:|---:|---:|---|---|---|
-| **network** | `v11.1.65` | 13 | 79 | 47 | [json](network/v11.1.65/openapi.json) | [md](network/v11.1.65/reference.md) | [docs](https://developer.ui.com/network/v11.1.65) |
+| **network** | `v11.1.69` | 13 | 79 | 47 | [json](network/v11.1.69/openapi.json) | [md](network/v11.1.69/reference.md) | [docs](https://developer.ui.com/network/v11.1.69) |
 | **protect** | `v7.4.120` | 23 | 83 | 61 | [json](protect/v7.4.120/openapi.json) | [md](protect/v7.4.120/reference.md) | [docs](https://developer.ui.com/protect/v7.4.120) |
 | **site-manager** | `v1.0.0` | 4 | 10 | 10 | [json](site-manager/v1.0.0/openapi.json) | [md](site-manager/v1.0.0/reference.md) | [docs](https://developer.ui.com/site-manager/v1.0.0) |
 | **mobility** | `v1.0.0` | 4 | 8 | 7 | [json](mobility/v1.0.0/openapi.json) | [md](mobility/v1.0.0/reference.md) | [docs](https://developer.ui.com/mobility/v1.0.0) |
 | **innerspace** | `v1.3.23` | 1 | 5 | 1 | [json](innerspace/v1.3.23/openapi.json) | [md](innerspace/v1.3.23/reference.md) | [docs](https://developer.ui.com/innerspace/v1.3.23) |
 
 <details>
-<summary><b>📜 Full version history - 68 versions</b></summary>
+<summary><b>📜 Full version history - 69 versions</b></summary>
 
 **network**
 
 | Version | Categories | Operations | Paths | Updated | OpenAPI | Reference | Official docs |
 |---|---:|---:|---:|---|---|---|---|
-| `v11.1.65` ⭐ | 13 | 79 | 47 | 2026-12-29 | [json](network/v11.1.65/openapi.json) | [md](network/v11.1.65/reference.md) | [docs](https://developer.ui.com/network/v11.1.65) |
+| `v11.1.69` ⭐ | 13 | 79 | 47 | 2026-12-31 | [json](network/v11.1.69/openapi.json) | [md](network/v11.1.69/reference.md) | [docs](https://developer.ui.com/network/v11.1.69) |
+| `v11.1.65` | 13 | 79 | 47 | 2026-12-29 | [json](network/v11.1.65/openapi.json) | [md](network/v11.1.65/reference.md) | [docs](https://developer.ui.com/network/v11.1.65) |
 | `v11.1.61` | 13 | 79 | 47 | 2026-12-29 | [json](network/v11.1.61/openapi.json) | [md](network/v11.1.61/reference.md) | [docs](https://developer.ui.com/network/v11.1.61) |
 | `v11.0.104` | 13 | 73 | 44 | 2026-12-29 | [json](network/v11.0.104/openapi.json) | [md](network/v11.0.104/reference.md) | [docs](https://developer.ui.com/network/v11.0.104) |
 | `v11.0.103` | 13 | 73 | 44 | 2026-12-29 | [json](network/v11.0.103/openapi.json) | [md](network/v11.0.103/reference.md) | [docs](https://developer.ui.com/network/v11.0.103) |

@@ -1,6 +1,6 @@
 {
   "source": "https://developer.ui.com",
-  "source_lastmod": "2026-12-29T14:57:20.995Z",
+  "source_lastmod": "2026-12-31T04:21:06.999Z",
   "apps": {
     "innerspace": {
       "latest": "v1.3.23",
@@ -33,8 +33,18 @@
       ]
     },
     "network": {
-      "latest": "v11.1.65",
+      "latest": "v11.1.69",
       "versions": [
+        {
+          "version": "v11.1.69",
+          "openapi": "network/v11.1.69/openapi.json",
+          "reference": "network/v11.1.69/reference.md",
+          "operations": 79,
+          "paths": 47,
+          "categories": 13,
+          "spec_version": "11.1.69",
+          "lastmod": "2026-12-31T04:21:06.999Z"
+        },
         {
           "version": "v11.1.65",
           "openapi": "network/v11.1.65/openapi.json",
